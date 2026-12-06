@@ -1,2 +1,5 @@
-import {site,pages} from '../lib/site';
-export default function sitemap(){return ['',...Object.keys(pages).filter(s=>!['impressum','datenschutz','agb','mehr','gaestebewertungen'].includes(s))].map(s=>({url:new URL('/'+s,site.origin).href}))}
+import {site,pages,noIndexPages} from '../lib/site';
+export default function sitemap(){
+ if(!site.index) return [];
+ return ['',...Object.keys(pages).filter(slug=>!noIndexPages.has(slug))].map(slug=>({url:new URL('/'+slug,site.origin).href}));
+}

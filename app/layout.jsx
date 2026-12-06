@@ -1,0 +1,1 @@
+import './globals.css'; export const metadata={title:'Boathouse Neu Venedig | Auszeit am Wasser',description:'Ferienhaus im Boho-Stil direkt am Wasser in Berlin Neu Venedig',manifest:'/manifest.webmanifest'}; export default function Layout({children}){return <html lang="de"><body>{children}</body></html>}

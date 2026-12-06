@@ -1,2 +1,14 @@
-# Boathouse
-Willkommen im Ferienhaus am Wasser.
+# Boathouse Neu Venedig
+Separate Next.js Ferienhaus-Website; keine Verbindung zu Boathouse-SmartHome.
+
+`npm ci`, `npm run dev`, `npm run build`, `npm start`.
+
+## Vercel
+GitHub: `automaidai/Boathouse`. Die Vercel-Adresse dient zur Vorschau vor der Domain-Umstellung. `NEXT_PUBLIC_SITE_URL` steuert die kanonische Domain (Standard: https://neu-venedig.com). Indexierung bleibt standardmäßig deaktiviert. `BOATHOUSE_INDEXING=true` erst nach Bestätigung der Anbieterangaben, Datenschutz- und Buchungsbedingungen sowie nach Domain-Umstellung setzen. Keine Analytics oder eingebetteten externen Widgets.
+
+Preise und Verfügbarkeit werden zurzeit per E-Mail bestätigt. Das Formular erstellt clientseitig eine E-Mail-Vorlage; es sendet oder bucht nichts. Kein angebundenes Buchungssystem auf der abgelösten WordPress-Seite nachweisbar.
+
+## Bilder
+Eigene Hausfotos und zwei Logos stammen aus dem Projektchat; das weiße Logo aus der bisherigen Website. Zwei Adobe-Stock-Stimmungsbilder wurden im Projektchat bereitgestellt. Commons-Umgebungsbilder mit Attribution auf Umgebung und Galerie, einzeln gemäß auf der jeweiligen Dateiseite angegebener Lizenz:
+- [Neu-Venedig-001.JPG](https://commons.wikimedia.org/wiki/File:Neu-Venedig-001.JPG) von Fridolin freudenfett, CC BY-SA 3.0 (verkleinerte WebP-Fassung ebenfalls CC BY-SA 3.0).
+- [Müggelsee Berlin.jpg](https://commons.wikimedia.org/wiki/File:M%C3%BCggelsee_Berlin.jpg) von Brücke-Osteuropa, CC0 1.0.

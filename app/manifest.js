@@ -1,1 +1,1 @@
-export default function manifest(){return {name:'Boathouse Neu Venedig',short_name:'Boathouse',start_url:'/',display:'standalone',background_color:'#f7f4ef',theme_color:'#f7f4ef'}}
+export default function manifest(){return {id:'/',name:'Boathouse Neu Venedig',short_name:'Boathouse',description:'Ferienhaus am Wasser in Berlin Neu Venedig',start_url:'/',scope:'/',lang:'de',display:'standalone',background_color:'#f6f2e9',theme_color:'#f6f2e9',icons:[192,512].map(size=>({src:'/images/icon-'+size+'.png',sizes:size+'x'+size,type:'image/png',purpose:'any'}))}}

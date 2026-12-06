@@ -1,0 +1,1 @@
+export default function manifest(){return {name:'Boathouse Neu Venedig',short_name:'Boathouse',start_url:'/',display:'standalone',background_color:'#f7f4ef',theme_color:'#f7f4ef'}}

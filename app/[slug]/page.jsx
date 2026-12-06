@@ -19,7 +19,7 @@ const credits=[
  ['Müggelsee','Brücke-Osteuropa','https://commons.wikimedia.org/wiki/File:M%C3%BCggelsee_Berlin.jpg','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],
 ];
 function Credits(){return <aside className="credits"><h2>Bildnachweise</h2><ul>{credits.map(([title,author,url,license,licenseUrl])=><li key={title}><a href={url}>{title}</a> · {author} · <a href={licenseUrl}>{license}</a> · für die Website skaliert und als WebP bereitgestellt.</li>)}<li>Die beiden Stimmungsbilder am Wasser stammen aus Adobe Stock. Sie zeigen nicht das Grundstück.</li></ul></aside>}
-function Contact(){return <div className="detail-grid"><article className="pane"><p className="eyebrow">AM WASSER IN RAHNSDORF</p><h2>Anfahrt</h2><address>{site.name}<br/>{site.address}</address><a className="btn secondary" href={maps} target="_blank" rel="noreferrer">Route in Google Maps ↗</a></article><article className="pane"><p className="eyebrow">MELDET EUCH</p><h2>Kontakt</h2><p><a href={'mailto:'+site.email}>{site.email}</a><br/><a href={'tel:'+site.phone.replaceAll(' ','')}>{site.phone}</a></p><a className="btn secondary" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen ↗</a></article></div>}
+function Contact(){return <div className="detail-grid"><article className="pane"><p className="eyebrow">AM WASSER IN RAHNSDORF</p><h2>Anfahrt</h2><address>{site.name}<br/>{site.address}</address><a className="btn secondary" href={maps} target="_blank" rel="noreferrer">Route in Google Maps →</a></article><article className="pane"><p className="eyebrow">MELDET EUCH</p><h2>Kontakt</h2><p><a href={'mailto:'+site.email}>{site.email}</a><br/><a href={'tel:'+site.phone.replaceAll(' ','')}>{site.phone}</a></p><a className="btn secondary" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen →</a></article></div>}
 export default async function Page({params}){
  const {slug}=await params;const p=Object.hasOwn(pages,slug)?pages[slug]:null;if(!p)notFound();
  return <div className="wrap subpage">
@@ -32,11 +32,11 @@ export default async function Page({params}){
   {slug==='online-buchen'&&<Booking/>}
   {slug==='kontakt-anreise'&&<Contact/>}
   {slug==='faq'&&<div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>}
-  {slug==='gaestebewertungen'&&<Link className="btn secondary" href="/kontakt-anreise">Kontakt aufnehmen ↗</Link>}
+  {slug==='gaestebewertungen'&&<Link className="btn secondary" href="/kontakt-anreise">Kontakt aufnehmen →</Link>}
   {slug==='impressum'&&<div className="pane legal"><h2>Kontakt zum Boathouse</h2><address>{site.name}<br/>{site.address}</address><p><a href={'mailto:'+site.email}>{site.email}</a><br/><a href={'tel:'+site.phone.replaceAll(' ','')}>{site.phone}</a></p></div>}
-  {slug==='datenschutz'&&<div className="pane legal"><h2>Buchungsanfrage und externe Dienste</h2><p>Das Formular erstellt im Browser den Text für eine E-Mail. Die Website übermittelt die Formularangaben nicht automatisch. Wenn ihr eine E-Mail selbst absendet, gelten die Bedingungen eures Mail-Anbieters. Google Maps und WhatsApp öffnen sich nur, wenn ihr die entsprechenden Links anklickt.</p><p>Diese Website bindet keine Karten oder Social-Media-Widgets ein, verwendet kein Analyse-Tracking und speichert keine Formulardaten im Browser-Speicher.</p><Link className="text-link" href="/kontakt-anreise">Datenschutzfrage stellen ↗</Link></div>}
-  {slug==='agb'&&<Link className="btn secondary" href="/kontakt-anreise">Buchungsbedingungen anfragen ↗</Link>}
-  {slug==='mehr'&&<div className="more-list">{Object.entries(pages).filter(([id])=>id!=='mehr').map(([id,z])=><Link className="pane" key={id} href={'/'+id}><strong>{z.title}</strong><span aria-hidden="true">↗</span></Link>)}</div>}
-  {p.next&&<div className="next-action"><Link className="btn primary" href={p.next[0]}>{p.next[1]} ↗</Link><Link className="text-link" href="/mehr">Alle Seiten</Link></div>}
+  {slug==='datenschutz'&&<div className="pane legal"><h2>Buchungsanfrage und externe Dienste</h2><p>Das Formular erstellt im Browser den Text für eine E-Mail. Die Website übermittelt die Formularangaben nicht automatisch. Wenn ihr eine E-Mail selbst absendet, gelten die Bedingungen eures Mail-Anbieters. Google Maps und WhatsApp öffnen sich nur, wenn ihr die entsprechenden Links anklickt.</p><p>Diese Website bindet keine Karten oder Social-Media-Widgets ein, verwendet kein Analyse-Tracking und speichert keine Formulardaten im Browser-Speicher.</p><Link className="text-link" href="/kontakt-anreise">Datenschutzfrage stellen →</Link></div>}
+  {slug==='agb'&&<Link className="btn secondary" href="/kontakt-anreise">Buchungsbedingungen anfragen →</Link>}
+  {slug==='mehr'&&<div className="more-list">{Object.entries(pages).filter(([id])=>id!=='mehr').map(([id,z])=><Link className="pane" key={id} href={'/'+id}><strong>{z.title}</strong><span aria-hidden="true">→</span></Link>)}</div>}
+  {p.next&&<div className="next-action"><Link className="btn primary" href={p.next[0]}>{p.next[1]} →</Link><Link className="text-link" href="/mehr">Alle Seiten</Link></div>}
  </div>
 }

@@ -15,3 +15,6 @@
 @media(max-width:540px){.hero .actions{margin-top:17px}.triptych,.more-list{grid-template-columns:1fr}.gallery-card>span{font-size:.72rem;min-height:55px}.gallery-preview .card-media{aspect-ratio:1.7}.facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.facts div{padding:13px 5px}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}.footer-grid>div:first-child{grid-column:span 2}}
 @media(max-width:350px){.wrap,.top-inner{width:calc(100% - 24px)}.top-cta{font-size:.64rem}.form-grid{grid-template-columns:1fr}.hero h1{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.booking-form .form-field{display:grid;gap:5px}
+@media(max-width:540px){.hero .actions{gap:7px}.hero .actions .btn{font-size:.8rem;padding-inline:12px;gap:6px}.hero .hero-copy{padding-top:8px}}

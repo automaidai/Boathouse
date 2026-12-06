@@ -6,7 +6,7 @@ import {site} from '../lib/site';
 export function Header(){return <header className="top"><div className="top-inner">
   <Link href="/" className="brand" aria-label="Boathouse Neu Venedig, Startseite"><Image src="/images/logo-weiss.png" alt="" width={1681} height={371} preload/></Link>
   <nav className="desktop-nav" aria-label="Hauptnavigation"><Link href="/unterkunft">Das Haus</Link><Link href="/fotos-videos">Galerie</Link><Link href="/umgebung-aktivitaeten">Umgebung</Link><Link href="/kontakt-anreise">Kontakt</Link></nav>
-  <Link href="/online-buchen" className="top-cta">Aufenthalt anfragen <span aria-hidden="true">↗</span></Link>
+  <Link href="/online-buchen" className="top-cta">Aufenthalt anfragen <span aria-hidden="true">→</span></Link>
 </div></header>}
 export function Footer(){return <footer className="footer"><div className="wrap footer-grid">
   <div><Image className="footer-logo" src="/images/logo-greige.jpeg" width={2736} height={791} alt="Boathouse Neu Venedig"/><p>{site.address}</p><a href={'mailto:'+site.email}>{site.email}</a></div>

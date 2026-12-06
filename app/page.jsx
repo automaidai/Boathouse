@@ -7,7 +7,7 @@ const experiences=[
  ['/wassererlebnisse','03','Raus aufs Wasser','Vom eigenen Steg in die Kanäle von Neu Venedig.','wasser-abend'],
 ];
 export default function Home(){
- const lodging={'@context':'https://schema.org','@type':'LodgingBusiness',name:site.name,url:site.origin,description:site.description,image:new URL('/images/wohnkueche.webp',site.origin).href,email:site.email,telephone:site.phone,address:{'@type':'PostalAddress',streetAddress:'Rotkehlchenweg 47',postalCode:'12589',addressLocality:'Berlin',addressCountry:'DE'}};
+ const lodging={'@context':'https://schema.org','@type':'LodgingBusiness',name:site.name,url:site.origin,description:site.description,image:new URL('/images/wohnkueche.webp',site.origin).href,email:site.email,telephone:site.phone,address:{'@type':'PostalAddress',streetAddress:site.streetAddress,postalCode:site.postalCode,addressLocality:site.locality,addressCountry:'DE'}};
  return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(lodging).replace(/</g,'\\u003c')}}/>
  <div className="wrap">

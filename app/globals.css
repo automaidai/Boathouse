@@ -18,3 +18,5 @@
 
 .booking-form .form-field{display:grid;gap:5px}
 @media(max-width:540px){.hero .actions{gap:7px}.hero .actions .btn{font-size:.8rem;padding-inline:12px;gap:6px}.hero .hero-copy{padding-top:8px}}
+
+.registration-note{margin:12px 0;color:var(--muted);font-size:.875rem;line-height:1.55}.registration-note strong{white-space:nowrap}.footer .registration-note{color:inherit}

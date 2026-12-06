@@ -29,7 +29,8 @@ export default async function Page({params}){
   {p.photos&&<div className="triptych gallery-preview">{p.photos.map(id=><figure key={id}><div className="card-media"><Picture id={id} sizes="(max-width:540px) 90vw, (max-width:760px) 45vw, 360px"/></div><figcaption>{images[id][0]}</figcaption></figure>)}</div>}
   {slug==='fotos-videos'&&<><Gallery/><Credits/></>}
   {slug==='umgebung-aktivitaeten'&&<Credits/>}
-  {slug==='online-buchen'&&<Booking/>}
+  {slug==='online-buchen'&&<><p className="registration-note">Registrierungsnummer der Unterkunft: <strong>{site.registrationNumber}</strong></p><Booking/></>}
+  {slug==='preise-verfuegbarkeit'&&<p className="registration-note">Registrierungsnummer der Unterkunft: <strong>{site.registrationNumber}</strong></p>}
   {slug==='kontakt-anreise'&&<Contact/>}
   {slug==='faq'&&<div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>}
   {slug==='gaestebewertungen'&&<Link className="btn secondary" href="/kontakt-anreise">Kontakt aufnehmen →</Link>}

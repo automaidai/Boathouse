@@ -34,11 +34,11 @@ export default function WaterfrontMotion(){
  return <>
   <div className="waterfront-media" aria-hidden="true">
    <picture>
-    <source media="(max-width: 760px) and (orientation: portrait)" srcSet="/video/schilf-portrait.webp"/>
+    <source media="(max-width: 760px) and (orientation: portrait)" srcSet="/video/seeabend-portrait.webp"/>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/video/schilf-wide.webp" alt="" width="960" height="540" fetchPriority="high"/>
+    <img src="/video/seeabend-wide.webp" alt="" width="960" height="540" fetchPriority="high"/>
    </picture>
-   {mode&&!blocked&&<video key={mode} ref={el} src={'/video/schilf-'+mode+'.mp4'} muted loop autoPlay playsInline preload="none" disablePictureInPicture
+   {mode&&!blocked&&<video key={mode} ref={el} src={'/video/seeabend-'+mode+'.mp4'} muted loop autoPlay playsInline preload="none" disablePictureInPicture
     onPlaying={event=>{event.currentTarget.classList.add('has-played');setPlaying(true);}} onPause={()=>setPlaying(false)} onError={()=>{setPlaying(false);setBlocked(true);}}/>}
   </div>
   {mode&&!blocked&&<button className="waterfront-toggle" type="button" onClick={toggle} aria-label={playing?'Hintergrundvideo anhalten':'Hintergrundvideo abspielen'}>

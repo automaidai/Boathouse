@@ -18,5 +18,5 @@ Eigene Hausfotos und zwei Logos stammen aus dem Projektchat; das weiße Logo aus
 
 ### Hintergrundvideo der Startseite
 
-„Reed Grass Swaying“ von Nature Feels (Pexels): https://www.pexels.com/video/reed-grass-swaying-6175270/  
-[Pexels-Lizenz](https://www.pexels.com/license/). Das lizenzierte Motiv dient als atmosphärische Illustration; es wird nicht als Aufnahme vom Müggelsee ausgegeben. Lokal eingebundene, stumme Quer- und Hochformatfassungen mit Standbildern. Die Haus- und Umgebungsbilder sind davon getrennt.
+„Silhouettes of Swaying Reeds“ von David Roberts (Pexels): https://www.pexels.com/video/silhouettes-of-swaying-reeds-4794683/  
+[Pexels-Lizenz](https://www.pexels.com/license/). Das lizenzierte Motiv dient als atmosphärische Illustration; es wird nicht als Aufnahme vom Müggelsee ausgegeben. Lokal eingebundene, stumme 10-Sekunden-Schleifen im Quer- und Hochformat mit Standbildern. Die Haus- und Umgebungsbilder sind davon getrennt.

@@ -15,3 +15,8 @@ Mit laufender Website: `node scripts/smoke.mjs http://localhost:3000`. Der Test 
 Eigene Hausfotos und zwei Logos stammen aus dem Projektchat; das weiße Logo aus der bisherigen Website. Zwei Adobe-Stock-Stimmungsbilder wurden im Projektchat bereitgestellt. Commons-Umgebungsbilder mit Attribution auf Umgebung und Galerie, einzeln gemäß auf der jeweiligen Dateiseite angegebener Lizenz:
 - [Neu-Venedig-001.JPG](https://commons.wikimedia.org/wiki/File:Neu-Venedig-001.JPG) von Fridolin freudenfett, CC BY-SA 3.0 (verkleinerte WebP-Fassung ebenfalls CC BY-SA 3.0).
 - [Müggelsee Berlin.jpg](https://commons.wikimedia.org/wiki/File:M%C3%BCggelsee_Berlin.jpg) von Brücke-Osteuropa, CC0 1.0.
+
+### Hintergrundvideo der Startseite
+
+„Reed Grass Swaying“ von Nature Feels (Pexels): https://www.pexels.com/video/reed-grass-swaying-6175270/  
+[Pexels-Lizenz](https://www.pexels.com/license/). Das lizenzierte Motiv dient als atmosphärische Illustration; es wird nicht als Aufnahme vom Müggelsee ausgegeben. Lokal eingebundene, stumme Quer- und Hochformatfassungen mit Standbildern. Die Haus- und Umgebungsbilder sind davon getrennt.

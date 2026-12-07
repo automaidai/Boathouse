@@ -74,8 +74,8 @@ export default function Booking() {
     <fieldset disabled={!today}>
      <legend className="sr-only">Reisedaten und Gästedaten</legend>
      <div className="form-grid">
-      <label htmlFor="booking-arrival">Anreise<input ref={arrivalInput} id="booking-arrival" type="date" min={today || undefined} required value={data.arrival} onChange={update}/></label>
-      <label htmlFor="booking-departure">Abreise<input ref={departureInput} id="booking-departure" type="date" min={dayAfter(data.arrival || today) || undefined} required value={data.departure} onChange={update}/></label>
+      <label htmlFor="booking-arrival">Anreise<span className="date-control"><input ref={arrivalInput} id="booking-arrival" type="date" min={today || undefined} required value={data.arrival} onChange={update}/></span></label>
+      <label htmlFor="booking-departure">Abreise<span className="date-control"><input ref={departureInput} id="booking-departure" type="date" min={dayAfter(data.arrival || today) || undefined} required value={data.departure} onChange={update}/></span></label>
      </div>
      <div className="form-field"><label htmlFor="booking-guests">Gäste</label><select id="booking-guests" value={data.guests} onChange={update}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1}</option>)}</select></div>
      <label htmlFor="booking-message"><span>Extras oder Fragen <span className="muted">(optional)</span></span><textarea id="booking-message" rows={3} maxLength={700} value={data.message} onChange={update} placeholder="Zum Beispiel: Ist der Whirlpool für unseren Termin verfügbar?"/></label>

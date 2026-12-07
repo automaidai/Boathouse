@@ -131,7 +131,11 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 @media(max-width:350px){.waterfront-inner{padding-top:93px}.waterfront-hero h1{font-size:3rem}.waterfront-shortcuts{gap:4px}.waterfront-snapshots ul{gap:5px}}
 @media(prefers-reduced-motion:reduce){.waterfront-media video,.waterfront-toggle{display:none}}
 
-/* The native date picker must not widen its grid cell on mobile Safari. */
-.booking-form input[type="date"]{display:block;min-inline-size:0;max-inline-size:100%}
+/* Keep the visible border and padding outside the native date controls.
+   iOS can otherwise add the input's horizontal padding to its rendered width. */
+.booking-form .date-control{display:block;width:100%;min-width:0;max-width:100%;padding-inline:10px;overflow:hidden;border:1px solid #bcb2a2;border-radius:12px;background:#f9f5ee}
+.booking-form .date-control:focus-within{outline:2px solid #81603a;outline-offset:3px}
+.booking-form .date-control input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;min-height:45px;padding:0;border:0;border-radius:0;background:transparent;outline:none}
+.booking-form fieldset,.booking-form .form-grid{min-inline-size:0;max-inline-size:100%}
 .booking-form input[type="date"]::-webkit-date-and-time-value{text-align:start}
 @media(max-width:900px){.booking-form .form-grid{grid-template-columns:minmax(0,1fr);gap:14px}}

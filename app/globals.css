@@ -130,3 +130,8 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 }
 @media(max-width:350px){.waterfront-inner{padding-top:93px}.waterfront-hero h1{font-size:3rem}.waterfront-shortcuts{gap:4px}.waterfront-snapshots ul{gap:5px}}
 @media(prefers-reduced-motion:reduce){.waterfront-media video,.waterfront-toggle{display:none}}
+
+/* The native date picker must not widen its grid cell on mobile Safari. */
+.booking-form input[type="date"]{display:block;min-inline-size:0;max-inline-size:100%}
+.booking-form input[type="date"]::-webkit-date-and-time-value{text-align:start}
+@media(max-width:900px){.booking-form .form-grid{grid-template-columns:minmax(0,1fr);gap:14px}}

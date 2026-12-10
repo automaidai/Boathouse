@@ -4,12 +4,12 @@ import Picture from '../../components/Picture';
 import Gallery from '../../components/Gallery';
 import Booking from '../../components/Booking';
 import {Imprint, Privacy} from '../../components/Legal';
-import {faq,images,metadataFor,noIndexPages,pages,site} from '../../lib/site';
+import {faq,images,isPagePublished,metadataFor,noIndexPages,pages,site} from '../../lib/site';
 
 export const dynamicParams=false;
-export function generateStaticParams(){return Object.keys(pages).map(slug=>({slug}))}
+export function generateStaticParams(){return Object.keys(pages).filter(isPagePublished).map(slug=>({slug}))}
 export async function generateMetadata({params}){
- const {slug}=await params;const p=Object.hasOwn(pages,slug)?pages[slug]:null;if(!p)return {};
+ const {slug}=await params;const p=isPagePublished(slug)?pages[slug]:null;if(!p)return {};
  const meta=metadataFor(p.title+' | '+site.name,p.intro,'/'+slug);
  if(noIndexPages.has(slug))meta.robots={index:false,follow:true};
  return meta
@@ -56,10 +56,10 @@ const hubGroups = [
  ['Rechtliches', [['impressum','Wer hinter der Website steht'],['datenschutz','Umgang mit personenbezogenen Daten'],['agb','Informationen vor einer Buchung']]],
 ];
 function Hub(){return <div className="hub">{hubGroups.map(([heading,entries],index)=><section key={heading} aria-labelledby={'hub-'+index}>
- <h2 id={'hub-'+index}>{heading}</h2><div className="more-list">{entries.map(([id,note])=><Link className="pane" key={id} href={'/'+id}><span><strong>{pages[id].title}</strong><small>{note}</small></span><span aria-hidden="true">→</span></Link>)}</div>
+ <h2 id={'hub-'+index}>{heading}</h2><div className="more-list">{entries.filter(([id])=>isPagePublished(id)).map(([id,note])=><Link className="pane" key={id} href={'/'+id}><span><strong>{pages[id].title}</strong><small>{note}</small></span><span aria-hidden="true">→</span></Link>)}</div>
  </section>)}</div>}
 export default async function Page({params}){
- const {slug}=await params;const p=Object.hasOwn(pages,slug)?pages[slug]:null;if(!p)notFound();
+ const {slug}=await params;const p=isPagePublished(slug)?pages[slug]:null;if(!p)notFound();
  return <div className="wrap subpage">
   <nav className="crumb" aria-label="Brotkrumennavigation"><Link href="/">Start</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav>
   <section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section>

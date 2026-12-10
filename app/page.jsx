@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Picture from '../components/Picture';
-import {site} from '../lib/site';
+import {isPagePublished,site} from '../lib/site';
 import WaterfrontMotion from '../components/WaterfrontMotion';
 const experiences=[
  ['/unterkunft','01','Das Haus','Naturholz, offene Wohnküche und drei Schlafzimmer.','schlafzimmer-dach'],
@@ -62,7 +62,7 @@ export default function Home(){
    <div className="pane"><dt>Persönliches Angebot</dt><dd>Schickt uns eure Reisedaten. Wir melden uns mit Preis und Verfügbarkeit.</dd></div>
   </dl>
   <div className="planning-links">
-   <Link className="text-link" href="/preise-verfuegbarkeit">Preise &amp; Verfügbarkeit <span aria-hidden="true">→</span></Link>
+   {isPagePublished('preise-verfuegbarkeit')&&<Link className="text-link" href="/preise-verfuegbarkeit">Preise &amp; Verfügbarkeit <span aria-hidden="true">→</span></Link>}
    <Link className="text-link" href="/kontakt-anreise">Kontakt &amp; Anreise <span aria-hidden="true">→</span></Link>
    <Link className="text-link" href="/faq">Häufige Fragen <span aria-hidden="true">→</span></Link>
   </div>

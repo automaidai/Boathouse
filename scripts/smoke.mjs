@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 const base=process.argv[2]||'http://localhost:3038';
-const routes=['/','/unterkunft','/ausstattung','/fotos-videos','/umgebung-aktivitaeten','/wassererlebnisse','/preise-verfuegbarkeit','/online-buchen','/kontakt-anreise','/faq','/gaestebewertungen','/impressum','/datenschutz','/agb','/mehr'];
+const routes=['/','/unterkunft','/ausstattung','/fotos-videos','/umgebung-aktivitaeten','/wassererlebnisse','/online-buchen','/kontakt-anreise','/faq','/gaestebewertungen','/impressum','/datenschutz','/mehr'];
+const hiddenRoutes=['/preise-verfuegbarkeit','/agb'];
 const pageTitles=new Set();
 const rendered=new Map();
 for(const path of routes){
@@ -8,6 +9,7 @@ for(const path of routes){
  assert.equal(response.status,200,path);
  const html=await response.text();
  rendered.set(path,html);
+ for(const hidden of hiddenRoutes)assert(!html.includes('href="'+hidden+'"'),path+' links to '+hidden);
  assert.doesNotMatch(html,/Registrierungsnummer der Unterkunft/i,path);
  assert.equal([...html.matchAll(/<h1(?: |>)/g)].length,1,path+' h1');
  assert.match(html,/<link rel="canonical"/);
@@ -19,7 +21,10 @@ for(const path of routes){
 }
 for(const path of ['/robots.txt','/sitemap.xml','/manifest.webmanifest','/images/logo-weiss.png','/images/social.jpg'])
  assert.equal((await fetch(new URL(path,base))).status,200,path);
-assert.equal((await fetch(new URL('/dieser-pfad-existiert-nicht',base))).status,404);
+for(const path of ['/dieser-pfad-existiert-nicht',...hiddenRoutes])
+ assert.equal((await fetch(new URL(path,base))).status,404,path);
+const sitemap=await (await fetch(new URL('/sitemap.xml',base))).text();
+for(const path of hiddenRoutes)assert(!sitemap.includes(path+'</loc>'),path+' in sitemap');
 const imprint=rendered.get('/impressum').split('</main>')[0];
 for(const item of ['New Venice GbR','Im Haselwinkel 3','Rotkehlchenweg 472','einzelvertretungsberechtigt'])
  assert(imprint.includes(item),item);

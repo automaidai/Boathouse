@@ -51,7 +51,7 @@ const hubGroups = [
   ['fotos-videos','Echte Aufnahmen vom Haus und Garten'], ['umgebung-aktivitaeten','Neu Venedig, Müggelsee und Ausflüge'],
   ['wassererlebnisse','Steg, Boot, Kanu und SUP']]],
  ['Aufenthalt planen', [
-  ['preise-verfuegbarkeit','So bekommt ihr ein Angebot'], ['online-buchen','Unverbindliche Anfrage vorbereiten'],
+  ['preise-verfuegbarkeit','So bekommt ihr ein Angebot'], ['online-buchen','Unverbindliche Anfrage stellen'],
   ['kontakt-anreise','Adresse, Weg und Kontakt'], ['faq','Antworten auf häufige Fragen']]],
  ['Rechtliches', [['impressum','Wer hinter der Website steht'],['datenschutz','Umgang mit personenbezogenen Daten'],['agb','Informationen vor einer Buchung']]],
 ];

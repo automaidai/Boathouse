@@ -14,6 +14,11 @@ function dayAfter(value) {
 const berlinDate = () => new Intl.DateTimeFormat('sv-SE', {
  timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'
 }).format(new Date());
+const dayLabel = value => value.split('-').reverse().join('.');
+const nightCount = (arrival, departure) => (
+ Date.parse(departure + 'T12:00:00Z') - Date.parse(arrival + 'T12:00:00Z')
+) / 86400000;
+const stayLabel = (nights, guests) => `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} · ${guests} ${guests === '1' ? 'Gast' : 'Gäste'}`;
 const blank = {arrival:'', departure:'', guests:'2', name:'', email:'', message:'', website:''};
 const subject = 'Buchungsanfrage · Boathouse Neu Venedig';
 const mail = 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject);
@@ -22,13 +27,15 @@ export default function Booking() {
  const [today, setToday] = useState('');
  const [data, setData] = useState(blank);
  const [sending, setSending] = useState(false);
- const [sent, setSent] = useState(false);
+ const [sent, setSent] = useState(null);
  const [error, setError] = useState('');
  const receipt = useRef(null);
  const requestId = useRef(null);
  const submitting = useRef(false);
  const arrivalInput = useRef(null);
  const departureInput = useRef(null);
+ const nameInput = useRef(null);
+ const nights = nightCount(data.arrival, data.departure);
 
  useEffect(() => { setToday(berlinDate()); }, []);
  useEffect(() => { if (sent) receipt.current?.focus(); }, [sent]);
@@ -55,6 +62,9 @@ export default function Booking() {
   if (!departure || departure <= arrival) {
    setError('Die Abreise muss nach der Anreise liegen.'); departureInput.current?.focus(); return;
   }
+  if (!data.name.trim()) {
+   setError('Bitte gebt euren Namen ein.'); nameInput.current?.focus(); return;
+  }
   submitting.current = true;
   setSending(true);
   try {
@@ -64,10 +74,14 @@ export default function Booking() {
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({...data, guests:Number(data.guests), requestId:requestId.current})
    });
+   if (response.status === 400) {
+    setError('Bitte prüft eure Reisedaten und Kontaktdaten.');
+    return;
+   }
    if (!response.ok || (await response.json()).ok !== true) throw new Error('booking_delivery');
+   setSent({arrival, departure, guests:data.guests, email:data.email.trim(), nights});
    setData(blank);
    requestId.current = null;
-   setSent(true);
   } catch {
    setError('Die Anfrage konnte nicht bestätigt werden. Versucht es bitte noch einmal oder schreibt uns direkt per E-Mail.');
   } finally {
@@ -77,41 +91,57 @@ export default function Booking() {
  }
 
  return <div className="booking-layout">
-  <div className="pane">
+  <div className="pane booking-panel">
    <h2>Euer Wunschtermin</h2>
-   <p id="booking-info">Schickt uns eure Reisedaten. Wir melden uns per E-Mail mit Preis und Verfügbarkeit.</p>
+   {!sent && <p id="booking-info">Schickt uns eure Reisedaten für ein persönliches Angebot.</p>}
    <noscript><p>Ohne JavaScript könnt ihr <a href={mail}>direkt eine E-Mail schreiben</a>. Gebt bitte Reisedaten und Gästezahl an.</p></noscript>
    {/* Inputs are deliberately unnamed: native form navigation must never include inquiry data. */}
    {sent ? <section className="draft" aria-labelledby="booking-receipt">
     <h3 id="booking-receipt" ref={receipt} tabIndex={-1}>Eure Anfrage ist angekommen</h3>
-    <p>Wir melden uns per E-Mail bei euch.</p>
-    <button className="btn secondary" type="button" onClick={()=>setSent(false)}>Weitere Anfrage stellen</button>
+    <div className="booking-trip">
+     <p><strong>{dayLabel(sent.arrival)} bis {dayLabel(sent.departure)}</strong></p>
+     <p>{stayLabel(sent.nights, sent.guests)}</p>
+    </div>
+    <p>Wir melden uns bei <strong>{sent.email}</strong>.</p>
+    <button className="btn secondary" type="button" onClick={()=>setSent(null)}>Weitere Anfrage stellen</button>
    </section> : <form className="booking-form" onSubmit={send} aria-describedby="booking-info">
     <fieldset disabled={!today || sending}>
      <legend className="sr-only">Reisedaten und Gästedaten</legend>
-     <div className="form-grid">
-      <label htmlFor="booking-arrival">Anreise<span className="date-control"><input ref={arrivalInput} id="booking-arrival" type="date" min={today || undefined} required value={data.arrival} onChange={update}/></span></label>
-      <label htmlFor="booking-departure">Abreise<span className="date-control"><input ref={departureInput} id="booking-departure" type="date" min={dayAfter(data.arrival || today) || undefined} required value={data.departure} onChange={update}/></span></label>
-     </div>
-     <div className="form-field"><label htmlFor="booking-guests">Gäste</label><select id="booking-guests" value={data.guests} onChange={update}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1}</option>)}</select></div>
-     <div className="form-grid">
-      <label htmlFor="booking-name">Name<input id="booking-name" type="text" autoComplete="name" required maxLength={100} value={data.name} onChange={update}/></label>
-      <label htmlFor="booking-email">E-Mail<input id="booking-email" type="email" autoComplete="email" required maxLength={254} value={data.email} onChange={update}/></label>
-     </div>
-     <label htmlFor="booking-message"><span>Extras oder Fragen <span className="muted">(optional)</span></span><textarea id="booking-message" rows={3} maxLength={700} value={data.message} onChange={update} placeholder="Zum Beispiel: Ist der Whirlpool für unseren Termin verfügbar?"/></label>
+     <section className="booking-section" aria-labelledby="booking-stay-title">
+      <h3 id="booking-stay-title">Aufenthalt</h3>
+      <div className="form-grid booking-travel-fields">
+       <label htmlFor="booking-arrival">Anreise<span className="date-control"><input ref={arrivalInput} id="booking-arrival" type="date" min={today || undefined} required value={data.arrival} onChange={update}/></span></label>
+       <label htmlFor="booking-departure">Abreise<span className="date-control"><input ref={departureInput} id="booking-departure" type="date" min={dayAfter(data.arrival || today) || undefined} required value={data.departure} onChange={update}/></span></label>
+       <label htmlFor="booking-guests">Gäste<select id="booking-guests" value={data.guests} onChange={update}>{Array.from({length:8},(_,i)=><option value={i+1} key={i}>{i+1}</option>)}</select></label>
+      </div>
+      <div role="status">{nights > 0 && <p className="booking-trip">{stayLabel(nights,data.guests)}</p>}</div>
+     </section>
+     <section className="booking-section" aria-labelledby="booking-contact-title">
+      <h3 id="booking-contact-title">Eure Kontaktdaten</h3>
+      <div className="form-grid booking-contact-fields">
+       <label htmlFor="booking-name">Name<input ref={nameInput} id="booking-name" type="text" autoComplete="name" required maxLength={100} value={data.name} onChange={update}/></label>
+       <label htmlFor="booking-email">E-Mail<input id="booking-email" type="email" autoComplete="email" required maxLength={254} value={data.email} onChange={update}/></label>
+      </div>
+      <label htmlFor="booking-message"><span>Extras oder Fragen <span className="muted">(optional)</span></span><textarea id="booking-message" rows={3} maxLength={700} value={data.message} onChange={update} placeholder="Zum Beispiel: Ist der Whirlpool für unseren Termin verfügbar?"/></label>
+     </section>
      <div hidden><label htmlFor="booking-website">Website<input id="booking-website" type="text" autoComplete="off" tabIndex={-1} value={data.website} onChange={update}/></label></div>
      {error && <p role="alert" className="form-error">{error}</p>}
-     <button type="submit" className="btn primary">{sending ? 'Wird gesendet …' : 'Anfrage absenden'} <span aria-hidden="true">→</span></button>
+     <div className="booking-submit">
+      <button type="submit" className="btn primary">{sending ? 'Wird gesendet …' : 'Anfrage absenden'} <span aria-hidden="true">→</span></button>
+      <p className="small"><Link href="/datenschutz#kontakt">Datenschutz zur Buchungsanfrage</Link></p>
+     </div>
     </fieldset>
    </form>}
   </div>
   <aside className="pane booking-side">
-   <p className="eyebrow">DIREKTER KONTAKT</p>
-   <h2>Lieber direkt schreiben?</h2>
-   <a className="text-link" href={mail}>{site.email}</a>
-   <a className="text-link" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen <span aria-hidden="true">↗</span></a>
-   <p className="small">Die Anfrage reserviert keinen Termin. Ihr erhaltet von uns eine Rückmeldung zu Preis, Verfügbarkeit und Bedingungen.</p>
-   <p className="small"><Link href="/datenschutz#kontakt">Datenschutz zur Kontaktaufnahme</Link></p>
+   <h2>So geht es weiter</h2>
+   <p>Wir prüfen euren Wunschtermin und schicken euch per E-Mail ein Angebot mit Preis und Verfügbarkeit.</p>
+   <p className="small">Eure Anfrage ist unverbindlich. Erst mit unserer Bestätigung wird daraus eine Buchung.</p>
+   <div className="booking-side-contact">
+    <h3>Lieber direkt schreiben?</h3>
+    <a className="text-link" href={mail}>{site.email}</a>
+    <a className="text-link" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen <span aria-hidden="true">↗</span></a>
+   </div>
   </aside>
  </div>;
 }

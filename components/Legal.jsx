@@ -36,11 +36,11 @@ export function Privacy() {
   </section>
   <section className="pane legal" id="besuch">
    <h2>Cookies und Analyse</h2>
-   <p>Die Website enthält kein Analyse- oder Werbetracking und keine eingebetteten Karten, Messenger oder Social-Media-Widgets. Die Buchungsanfrage wird nicht im lokalen Browser-Speicher abgelegt.</p>
+   <p>Die Website enthält kein Analyse- oder Werbetracking und keine eingebetteten Karten, Messenger oder Social-Media-Widgets. Der Buchungsentwurf wird nicht im lokalen Browser-Speicher abgelegt.</p>
   </section>
   <section className="pane legal" id="kontakt">
    <h2>Buchungsanfrage, E-Mail und Telefon</h2>
-   <p>Wenn ihr das Buchungsformular absendet, übermittelt die Website euren Namen, eure E-Mail-Adresse, Reisedaten, Gästezahl und den optionalen Nachrichtentext an Make. Make trägt die Anfrage in unsere zugriffsbeschränkte Google-Tabelle ein. Eine Benachrichtigung mit Reisedaten und Gästezahl geht an unsere private Telegram-Gruppe. Wir verwenden eure E-Mail-Adresse für die Rückmeldung. Das Absenden des Formulars ist eine unverbindliche Anfrage.</p>
+   <p>Reisedaten, Gästezahl und ein optionaler Nachrichtentext bleiben beim Vorbereiten der Anfrage im offenen Browser. Die Website übermittelt die Felder nicht. Erst wenn ihr die E-Mail selbst absendet, erhalten wir die Nachricht. Dadurch wird noch kein Aufenthalt gebucht.</p>
    <p>Wenn ihr uns per E-Mail oder telefonisch kontaktiert, verarbeiten wir die mitgeteilten Daten und den Inhalt eurer Anfrage. Bei Buchungsanfragen erfolgt das zur Durchführung vorvertraglicher Maßnahmen auf eure Anfrage oder zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Andere Anfragen bearbeiten wir auf Grundlage unseres berechtigten Interesses an einer verlässlichen Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). Für die technische Übermittlung und Zustellung können die beteiligten E-Mail- und Telekommunikationsdienste Daten erhalten.</p>
    <p>Wir benötigen die Angaben, solange wir euer Anliegen bearbeiten. Danach speichern wir sie nur weiter, wenn das zur Vertragsabwicklung, wegen gesetzlicher Pflichten (Art. 6 Abs. 1 lit. c DSGVO) oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Art. 6 Abs. 1 lit. f DSGVO) erforderlich ist. Die Angabe von Kontaktdaten und Reisedaten ist freiwillig. Ohne die nötigen Angaben können wir keine konkrete Anfrage beantworten. Freitext ist optional.</p>
   </section>

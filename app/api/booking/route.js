@@ -41,13 +41,18 @@ export async function POST(request) {
   return response({error:'invalid'}, 400);
  }
  const {arrival, departure, guests, requestId} = body;
- const name = typeof body.name === 'string' ? body.name.trim() : '';
+ const firstName = typeof body.firstName === 'string' ? body.firstName.trim() : '';
+ const lastName = typeof body.lastName === 'string' ? body.lastName.trim() : '';
+ const phone = typeof body.phone === 'string' ? body.phone.trim().replace(/\p{Zs}/gu, ' ') : '';
+ const phoneDigits = phone.replace(/\D/g, '');
+ const isName = value => value.length > 0 && value.length <= 80 && !/[\x00-\x1f\x7f\u2028\u2029]/.test(value);
  const email = typeof body.email === 'string' ? body.email.trim() : '';
  const message = typeof body.message === 'string' ? body.message.trim() : '';
  const now = new Date();
  if (!isDate(arrival) || !isDate(departure) || arrival < berlinDate.format(now) || departure <= arrival ||
-     !Number.isInteger(guests) || guests < 1 || guests > 8 || !name || name.length > 100 ||
-     /[\x00-\x1f\x7f]/.test(name) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+     !Number.isInteger(guests) || guests < 1 || guests > 8 || !isName(firstName) || !isName(lastName) ||
+     phone.length > 40 || !/^[+\d(). /-]+$/.test(phone) || phoneDigits.length < 5 || phoneDigits.length > 20 ||
+     email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
      message.length > 700 || typeof requestId !== 'string' || !requestIdPattern.test(requestId)) {
   return response({error:'invalid'}, 400);
  }
@@ -57,7 +62,7 @@ export async function POST(request) {
   const result = await fetch(endpoint, {
    method:'POST',
    headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({apiKey, requestId, receivedAt:berlinTime.format(now), arrival, departure, guests, name, email, message}),
+   body:JSON.stringify({apiKey, requestId, receivedAt:berlinTime.format(now), arrival, departure, guests, name:[firstName,lastName,phone].join('\n'), email, message}),
    cache:'no-store',
    redirect:'error',
    signal:AbortSignal.timeout(20000)

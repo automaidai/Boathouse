@@ -35,7 +35,10 @@ const booking=rendered.get('/online-buchen').match(/<form.*?<\/form>/)?.[0];
 assert(booking,'Booking form rendered');
 assert.match(booking,/<fieldset disabled/,'disabled without JS');
 assert.doesNotMatch(booking,/<(?:input|textarea|select)[^>]*\sname=/,'personal data never serialized by native form');
-assert.match(booking,/type="email"/,'email field for the booking reply');
+for(const field of ['firstName','lastName','phone','email']){
+ const input=booking.match(new RegExp('<input[^>]*id="booking-'+field+'"[^>]*>'))?.[0];
+ assert(input&&/\brequired\b/.test(input),field+' is required');
+}
 assert.match(booking,/Anfrage absenden/,'direct booking request');
 assert.match(rendered.get('/online-buchen'),/<noscript>.*mailto:/,'email fallback without JS');
 console.log('Geprüft:', routes.length,'Seiten, Metadaten, Bilder, Rechtliches, Buchungs-Fallback, Manifest, robots.txt, Sitemap und 404');

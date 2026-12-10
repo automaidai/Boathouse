@@ -19,7 +19,7 @@ const nightCount = (arrival, departure) => (
  Date.parse(departure + 'T12:00:00Z') - Date.parse(arrival + 'T12:00:00Z')
 ) / 86400000;
 const stayLabel = (nights, guests) => `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} · ${guests} ${guests === '1' ? 'Gast' : 'Gäste'}`;
-const blank = {arrival:'', departure:'', guests:'2', name:'', email:'', message:'', website:''};
+const blank = {arrival:'', departure:'', guests:'2', firstName:'', lastName:'', phone:'', email:'', message:'', website:''};
 const subject = 'Buchungsanfrage · Boathouse Neu Venedig';
 const mail = 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject);
 
@@ -34,7 +34,8 @@ export default function Booking() {
  const submitting = useRef(false);
  const arrivalInput = useRef(null);
  const departureInput = useRef(null);
- const nameInput = useRef(null);
+ const firstNameInput = useRef(null);
+ const lastNameInput = useRef(null);
  const nights = nightCount(data.arrival, data.departure);
 
  useEffect(() => { setToday(berlinDate()); }, []);
@@ -62,8 +63,10 @@ export default function Booking() {
   if (!departure || departure <= arrival) {
    setError('Die Abreise muss nach der Anreise liegen.'); departureInput.current?.focus(); return;
   }
-  if (!data.name.trim()) {
-   setError('Bitte gebt euren Namen ein.'); nameInput.current?.focus(); return;
+  if (!data.firstName.trim() || !data.lastName.trim()) {
+   setError('Bitte gebt Vor- und Nachnamen ein.');
+   (data.firstName.trim() ? lastNameInput : firstNameInput).current?.focus();
+   return;
   }
   submitting.current = true;
   setSending(true);
@@ -119,7 +122,9 @@ export default function Booking() {
      <section className="booking-section" aria-labelledby="booking-contact-title">
       <h3 id="booking-contact-title">Eure Kontaktdaten</h3>
       <div className="form-grid booking-contact-fields">
-       <label htmlFor="booking-name">Name<input ref={nameInput} id="booking-name" type="text" autoComplete="name" required maxLength={100} value={data.name} onChange={update}/></label>
+       <label htmlFor="booking-firstName">Vorname<input ref={firstNameInput} id="booking-firstName" type="text" autoComplete="given-name" required maxLength={80} value={data.firstName} onChange={update}/></label>
+       <label htmlFor="booking-lastName">Name<input ref={lastNameInput} id="booking-lastName" type="text" autoComplete="family-name" required maxLength={80} value={data.lastName} onChange={update}/></label>
+       <label htmlFor="booking-phone">Telefon<input id="booking-phone" type="tel" autoComplete="tel" required maxLength={40} value={data.phone} onChange={update}/></label>
        <label htmlFor="booking-email">E-Mail<input id="booking-email" type="email" autoComplete="email" required maxLength={254} value={data.email} onChange={update}/></label>
       </div>
       <label htmlFor="booking-message"><span>Extras oder Fragen <span className="muted">(optional)</span></span><textarea id="booking-message" rows={3} maxLength={700} value={data.message} onChange={update} placeholder="Zum Beispiel: Ist der Whirlpool für unseren Termin verfügbar?"/></label>

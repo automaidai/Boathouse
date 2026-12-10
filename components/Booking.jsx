@@ -140,7 +140,6 @@ export default function Booking() {
    <div className="booking-side-contact">
     <h3>Lieber direkt schreiben?</h3>
     <a className="text-link" href={mail}>{site.email}</a>
-    <a className="text-link" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen <span aria-hidden="true">↗</span></a>
    </div>
   </aside>
  </div>;

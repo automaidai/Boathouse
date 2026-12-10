@@ -4,7 +4,7 @@ import {isPagePublished,site} from '../lib/site';
 import WaterfrontMotion from '../components/WaterfrontMotion';
 const experiences=[
  ['/unterkunft','01','Das Haus','Naturholz, offene Wohnküche und drei Schlafzimmer.','schlafzimmer-dach'],
- ['/ausstattung','02','Drinnen & draußen','Terrasse mit Outdoorküche, Garten, Sauna und Whirlpool.','wohnkueche'],
+ ['/ausstattung','02','Drinnen & draußen','Terrasse mit Outdoorküche, Garten und Whirlpool.','wohnkueche'],
  ['/wassererlebnisse','03','Raus aufs Wasser','Vom eigenen Steg in die Kanäle von Neu Venedig.','garten'],
 ];
 const shortcuts=[
@@ -58,7 +58,7 @@ export default function Home(){
   <div className="section-head"><h2 id="planen">Euren Aufenthalt <em>planen.</em></h2></div>
   <dl className="stay-notes">
    <div className="pane"><dt>Ein Haus für euch</dt><dd>Drei Schlafräume, zwei Bäder und eine Schlafcouch für bis zu acht Gäste.</dd></div>
-   <div className="pane"><dt>Extras nach Wunsch</dt><dd>Sauna, Whirlpool, Motorboot, Kanu und SUP könnt ihr kostenpflichtig mit anfragen.</dd></div>
+   <div className="pane"><dt>Extras nach Wunsch</dt><dd>Whirlpool, Motorboot, Kanu und SUP könnt ihr kostenpflichtig mit anfragen.</dd></div>
    <div className="pane"><dt>Persönliches Angebot</dt><dd>Schickt uns eure Reisedaten. Wir melden uns mit Preis und Verfügbarkeit.</dd></div>
   </dl>
   <div className="planning-links">

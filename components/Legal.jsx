@@ -14,7 +14,6 @@ export function Imprint() {
   </section>
   <section className="pane legal">
    <h2>Anschrift der Unterkunft</h2><address>{site.name}<br/>{site.address}</address>
-   <p className="registration-note">Registrierungsnummer der Unterkunft: <strong>{site.registrationNumber}</strong></p>
   </section>
   <section className="pane legal">
    <h2>Bildnachweise</h2>

@@ -69,8 +69,7 @@ export default async function Page({params}){
   {slug==='fotos-videos'&&<><Gallery/><Credits/></>}
   {slug==='umgebung-aktivitaeten'&&<Credits/>}
   {['unterkunft','ausstattung'].includes(slug)&&<Link className="text-link" href="/fotos-videos">Alle Hausfotos in der Galerie <span aria-hidden="true">→</span></Link>}
-  {slug==='online-buchen'&&<><p className="registration-note">Registrierungsnummer der Unterkunft: <strong>{site.registrationNumber}</strong></p><Booking/></>}
-  {slug==='preise-verfuegbarkeit'&&<p className="registration-note">Registrierungsnummer der Unterkunft: <strong>{site.registrationNumber}</strong></p>}
+  {slug==='online-buchen'&&<Booking/>}
   {slug==='kontakt-anreise'&&<><Contact/><div className="next-action"><Link className="btn primary" href="/online-buchen">Aufenthalt anfragen <span aria-hidden="true">→</span></Link></div></>}
   {slug==='faq'&&<div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>}
   {slug==='gaestebewertungen'&&<Link className="btn secondary" href="/kontakt-anreise">Kontakt aufnehmen →</Link>}

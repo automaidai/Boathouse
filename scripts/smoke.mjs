@@ -8,6 +8,7 @@ for(const path of routes){
  assert.equal(response.status,200,path);
  const html=await response.text();
  rendered.set(path,html);
+ assert.doesNotMatch(html,/Registrierungsnummer der Unterkunft/i,path);
  assert.equal([...html.matchAll(/<h1(?: |>)/g)].length,1,path+' h1');
  assert.match(html,/<link rel="canonical"/);
  assert.match(html,/<meta property="og:image"/);
@@ -19,11 +20,6 @@ for(const path of routes){
 for(const path of ['/robots.txt','/sitemap.xml','/manifest.webmanifest','/images/logo-weiss.png','/images/social.jpg'])
  assert.equal((await fetch(new URL(path,base))).status,200,path);
 assert.equal((await fetch(new URL('/dieser-pfad-existiert-nicht',base))).status,404);
-for(const path of ['/','/online-buchen','/preise-verfuegbarkeit']) {
- const main=rendered.get(path).split('</main>')[0];
- assert.match(main,/Registrierungsnummer der Unterkunft:/,path);
- assert.match(main,/11004860-10/,path);
-}
 const imprint=rendered.get('/impressum').split('</main>')[0];
 for(const item of ['New Venice GbR','Im Haselwinkel 3','Rotkehlchenweg 472','einzelvertretungsberechtigt'])
  assert(imprint.includes(item),item);

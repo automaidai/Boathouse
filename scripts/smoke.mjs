@@ -29,7 +29,7 @@ const imprint=rendered.get('/impressum').split('</main>')[0];
 for(const item of ['New Venice GbR','Im Haselwinkel 3','Rotkehlchenweg 472','einzelvertretungsberechtigt'])
  assert(imprint.includes(item),item);
 const privacy=rendered.get('/datenschutz').split('</main>')[0];
-for(const item of ['Verantwortliche Stelle','Vercel','Buchungsanfrage','Eure Rechte'])
+for(const item of ['Hosting und technische Zugriffe','Vercel','Buchungsanfrage','Eure Rechte'])
  assert(privacy.includes(item),item);
 const booking=rendered.get('/online-buchen').match(/<form.*?<\/form>/)?.[0];
 assert(booking,'Booking form rendered');

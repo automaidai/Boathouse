@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import Picture from '../../components/Picture';
 import Gallery from '../../components/Gallery';
+import LocationMap from '../../components/LocationMap';
 import Booking from '../../components/Booking';
 import {Imprint, Privacy} from '../../components/Legal';
 import {faq,images,isPagePublished,metadataFor,noIndexPages,pages,site} from '../../lib/site';
@@ -78,7 +79,7 @@ export default async function Page({params}){
  return <div className={'wrap subpage'+(slug==='kontakt-anreise'?' contact-page':'')}>
   <nav className="crumb" aria-label="Brotkrumennavigation"><Link href="/">Start</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav>
   {!['online-buchen','kontakt-anreise'].includes(slug)&&<><section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section></>}
-  {slug==='unterkunft'&&<div className="accommodation-location-map"><Picture id="boathouse-lagekarte-freizeit" sizes="(max-width:760px) 92vw, (max-width:1392px) 90vw, 1280px"/></div>}
+  {slug==='unterkunft'&&<LocationMap/>}
   {slug==='umgebung-aktivitaeten'&&<LocalIdeas/>}
   {p.groups&&<div className="detail-grid">{p.groups.map(([title,items])=><article className="pane" key={title}><h2>{title}</h2><ul className="bullet-list">{items.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div>}
   {p.photos&&<div className={p.photos.length===1?"gallery-preview gallery-single":'triptych gallery-preview'+(p.photos.length===4?' gallery-pair':'')}>{p.photos.map(id=><figure key={id}><div className={'card-media'+(id==='boathouse-lagekarte-freizeit'?' location-map-media':'')}><Picture id={id} sizes={p.photos.length===1?"(max-width:760px) 92vw, 640px":p.photos.length===4?"(max-width:540px) 90vw, (max-width:760px) 45vw, 630px":"(max-width:540px) 90vw, (max-width:760px) 45vw, 360px"}/></div><figcaption>{images[id][0]}</figcaption></figure>)}</div>}

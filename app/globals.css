@@ -265,3 +265,7 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .gallery-preview.gallery-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .location-map-media img{object-fit:contain;background:var(--paper)}
 @media(max-width:540px){.gallery-preview.gallery-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* Standalone map below the accommodation hero, without a caption. */
+.accommodation-location-map{position:relative;width:100%;aspect-ratio:1518/1036;overflow:hidden;border-radius:21px;margin:0 0 24px;background:var(--paper)}
+.accommodation-location-map img{object-fit:contain}

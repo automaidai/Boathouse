@@ -199,7 +199,7 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 @media(max-width:380px){.availability{padding:15px}.availability-heading{gap:8px}.calendar-controls .icon-btn{width:34px;height:38px;flex-basis:34px}.calendar-days,.calendar-weekdays{gap:3px}}
 
 /* Follow-up guidance sits in a compact panel below the inquiry form. */
-.booking-side{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:28px;padding:20px 26px}
+.booking-side{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:28px;padding:20px 26px}
 .booking-side h2{font-size:1.45rem;margin-bottom:8px}
 .booking-side p{font-size:.86rem;line-height:1.55;max-width:74ch}
 .booking-side .small{font-size:.78rem;margin-top:8px}

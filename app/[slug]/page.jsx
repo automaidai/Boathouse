@@ -20,20 +20,34 @@ const credits=[
  ['Müggelsee','Brücke-Osteuropa','https://commons.wikimedia.org/wiki/File:M%C3%BCggelsee_Berlin.jpg','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],
 ];
 function Credits(){return <aside className="credits" id="bildnachweise"><h2>Bildnachweise</h2><ul>{credits.map(([title,author,url,license,licenseUrl])=><li key={title}><a href={url}>{title}</a> · {author} · <a href={licenseUrl}>{license}</a> · für die Website skaliert und als WebP bereitgestellt.</li>)}<li>Die beiden Stimmungsbilder am Wasser stammen aus Adobe Stock. Sie zeigen nicht das Grundstück.</li></ul></aside>}
-function Contact(){return <div className="detail-grid">
- <article className="pane contact-card">
-  <p className="eyebrow">BERLIN-RAHNSDORF</p><h2>Zur Unterkunft</h2>
-  <address>{site.name}<br/>{site.address}</address>
-  <a className="btn secondary" href={maps} target="_blank" rel="noreferrer">Route in Google Maps <span aria-hidden="true">↗</span></a>
-  <p className="small">Für die Anreise mit Bus und Bahn könnt ihr die <a href="https://www.bvg.de/de/verbindungen/verbindungssuche" target="_blank" rel="noreferrer">BVG-Verbindungssuche</a> nutzen.</p>
- </article>
- <article className="pane contact-card">
-  <p className="eyebrow">MELDET EUCH</p><h2>Kontakt</h2>
-  <p><a href={'mailto:'+site.email}>{site.email}</a><br/><a href={site.phoneHref}>{site.phone}</a></p>
-  <a className="btn secondary" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen <span aria-hidden="true">↗</span></a>
-  <p className="small">Für ein Angebot nennt uns bitte Reisedaten und Gästezahl.</p>
- </article>
- </div>}
+function Contact(){return <>
+ <header className="contact-heading">
+  <h1>Kontakt &amp; Anreise</h1>
+  <p>Fragen zum Boathouse oder zur Anreise? So erreicht ihr uns.</p>
+ </header>
+ <div className="contact-grid">
+  <section className="pane contact-card" aria-labelledby="contact-title">
+   <h2 id="contact-title">Kontakt</h2>
+   <div className="contact-details">
+    <a className="contact-direct" href={'mailto:'+site.email}><span>E-Mail</span><strong>{site.email}</strong></a>
+    <a className="contact-direct" href={site.phoneHref}><span>Telefon</span><strong>{site.phone}</strong></a>
+   </div>
+   <a className="btn secondary" href={site.wa} target="_blank" rel="noreferrer">WhatsApp öffnen <span aria-hidden="true">↗</span></a>
+  </section>
+  <section className="pane contact-card" aria-labelledby="arrival-title">
+   <h2 id="arrival-title">Anreise</h2>
+   <address><strong>{site.name}</strong><br/>{site.streetAddress}<br/>{site.postalCode} {site.locality}</address>
+   <div className="contact-route-actions">
+    <a className="btn secondary" href={maps} target="_blank" rel="noreferrer">Google Maps <span aria-hidden="true">↗</span></a>
+    <a className="text-link" href="https://www.bvg.de/de/verbindungen/verbindungssuche" target="_blank" rel="noreferrer">Bus &amp; Bahn <span aria-hidden="true">↗</span></a>
+   </div>
+  </section>
+ </div>
+ <section className="contact-request" aria-labelledby="contact-request-title">
+  <div><h2 id="contact-request-title">Aufenthalt planen</h2><p>Verfügbarkeit prüfen und unverbindlich anfragen.</p></div>
+  <Link className="btn primary" href="/online-buchen">Zum Kalender <span aria-hidden="true">→</span></Link>
+ </section>
+ </>}
 const localIdeas = [
  ['Kanäle und Alt-Rahnsdorf','Startet mit einem Spaziergang an den Kanälen. Wer den Ort weiter erkunden möchte, findet in Alt-Rahnsdorf den historischen Dorfanger und die Dorfkirche.','Rahnsdorf entdecken','https://www.berlin.de/special/stadtteile/koepenick/917333-5170819-rahnsdorf.html'],
  ['Müggelsee und Mühlenfließ','Von der Waldschänke in Rahnsdorf könnt ihr am Fredersdorfer Mühlenfließ bis zur Mündung am Müggelsee spazieren.','Zum Schutzgebiet','https://www.berlin.de/sen/uvk/natur-und-gruen/naturschutz/schutzgebiete/naturschutzgebiete/mueggelsee-und-fredersdorfer-muehlenfliess/'],
@@ -60,9 +74,9 @@ function Hub(){return <div className="hub">{hubGroups.map(([heading,entries],ind
  </section>)}</div>}
 export default async function Page({params}){
  const {slug}=await params;const p=isPagePublished(slug)?pages[slug]:null;if(!p)notFound();
- return <div className="wrap subpage">
+ return <div className={'wrap subpage'+(slug==='kontakt-anreise'?' contact-page':'')}>
   <nav className="crumb" aria-label="Brotkrumennavigation"><Link href="/">Start</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav>
-  {slug!=='online-buchen'&&<><section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section></>}
+  {!['online-buchen','kontakt-anreise'].includes(slug)&&<><section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section></>}
   {slug==='umgebung-aktivitaeten'&&<LocalIdeas/>}
   {p.groups&&<div className="detail-grid">{p.groups.map(([title,items])=><article className="pane" key={title}><h2>{title}</h2><ul className="bullet-list">{items.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div>}
   {p.photos&&<div className={p.photos.length===1?"gallery-preview gallery-single":"triptych gallery-preview"}>{p.photos.map(id=><figure key={id}><div className="card-media"><Picture id={id} sizes={p.photos.length===1?"(max-width:760px) 92vw, 640px":"(max-width:540px) 90vw, (max-width:760px) 45vw, 360px"}/></div><figcaption>{images[id][0]}</figcaption></figure>)}</div>}
@@ -70,7 +84,7 @@ export default async function Page({params}){
   {slug==='umgebung-aktivitaeten'&&<Credits/>}
   {['unterkunft','ausstattung'].includes(slug)&&<Link className="text-link" href="/fotos-videos">Alle Hausfotos in der Galerie <span aria-hidden="true">→</span></Link>}
   {slug==='online-buchen'&&<Booking/>}
-  {slug==='kontakt-anreise'&&<><Contact/><div className="next-action"><Link className="btn primary" href="/online-buchen">Aufenthalt anfragen <span aria-hidden="true">→</span></Link></div></>}
+  {slug==='kontakt-anreise'&&<Contact/>}
   {slug==='faq'&&<div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>}
   {slug==='gaestebewertungen'&&<Link className="btn secondary" href="/kontakt-anreise">Kontakt aufnehmen →</Link>}
   {slug==='impressum'&&<Imprint/>}

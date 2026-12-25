@@ -207,3 +207,27 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .booking-side-contact h3{font-size:1.05rem}
 .booking-side .text-link{font-size:.82rem;margin-top:0;max-width:100%}
 @media(max-width:760px){.booking-side{grid-template-columns:minmax(0,1fr);gap:14px;padding:19px}.booking-side .booking-side-contact{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}}
+
+/* Compact contact page: direct information without a full-height image hero. */
+.contact-page{padding-bottom:42px}
+.contact-heading{padding:21px 0 23px}
+.contact-heading h1{font-size:clamp(2.15rem,3.8vw,3.3rem);line-height:1.08}
+.contact-heading p{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact-grid .contact-card{padding:23px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.contact-grid h2{font-size:1.65rem;line-height:1.15;margin-bottom:12px}
+.contact-details{display:grid;gap:4px;width:100%;margin-bottom:13px}
+.contact-direct{display:grid;gap:1px;min-height:44px;padding:3px 0;width:fit-content;max-width:100%;text-decoration:none}
+.contact-direct span{font-size:.68rem;color:var(--muted);font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.contact-direct strong{font-size:.94rem;font-weight:650;line-height:1.45}
+.contact-direct:hover strong{text-decoration:underline}
+.contact-grid address{font-size:.94rem;line-height:1.65;margin-bottom:16px}
+.contact-grid address strong{font-weight:650}
+.contact-grid .btn{margin-top:auto;min-height:44px;padding:10px 16px;font-size:.81rem}
+.contact-route-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:auto}
+.contact-route-actions .text-link{min-height:44px;padding-block:10px;font-size:.81rem}
+.contact-request{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);margin-top:21px;padding-top:20px}
+.contact-request h2{font-size:1.35rem;line-height:1.2}
+.contact-request p{margin-top:5px;font-size:.85rem;color:var(--muted)}
+.contact-request .btn{min-height:44px;flex-shrink:0}
+@media(max-width:640px){.contact-page{padding-bottom:30px}.contact-heading{padding:16px 0 20px}.contact-heading p{font-size:.88rem}.contact-grid{grid-template-columns:minmax(0,1fr);gap:12px}.contact-grid .contact-card{padding:19px 20px}.contact-grid h2{font-size:1.5rem;margin-bottom:10px}.contact-request{align-items:flex-start;flex-direction:column;gap:12px;margin-top:18px;padding-top:17px}.contact-direct strong{font-size:.9rem}}

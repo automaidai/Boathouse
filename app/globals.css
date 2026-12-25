@@ -34,7 +34,7 @@ main:focus{outline:none}
 .draft [role="status"]:empty{display:none}
 .booking-side .small a{overflow-wrap:anywhere}
 .contact-card address,.contact-card a{overflow-wrap:anywhere}
-.stay-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px}
+.stay-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
 .stay-notes dt{font:400 1.65rem/1.1 var(--serif);letter-spacing:-.025em;margin-bottom:8px}
 .stay-notes dd{margin:0;color:var(--muted);max-width:39ch}
 .planning-links{display:flex;flex-wrap:wrap;gap:14px 23px;margin-top:14px}
@@ -252,3 +252,5 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .footer-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .footer-end .icon-credit{letter-spacing:normal}
 @media(max-width:540px){.amenity-canoe{width:42px;height:42px}}
+
+.closing>.btn{margin-top:22px}

@@ -1,5 +1,8 @@
+import {getAvailability} from '../../../lib/availability-server';
+import {validStay} from '../../../lib/availability.mjs';
+
 export const runtime = 'nodejs';
-export const maxDuration = 30;
+export const maxDuration = 45;
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const requestIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -59,6 +62,8 @@ export async function POST(request) {
  const {BOATHOUSE_BOOKING_WEBHOOK: endpoint, BOATHOUSE_BOOKING_API_KEY: apiKey} = process.env;
  if (!endpoint || !apiKey) return response({error:'unavailable'}, 503);
  try {
+  const availability = await getAvailability();
+  if (!validStay(arrival, departure, availability.intervals, availability.today)) return response({error:'conflict'}, 409);
   const result = await fetch(endpoint, {
    method:'POST',
    headers:{'Content-Type':'application/json'},
@@ -73,3 +78,4 @@ export async function POST(request) {
   return response({error:'unavailable'}, 503);
  }
 }
+

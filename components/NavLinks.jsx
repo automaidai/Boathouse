@@ -6,6 +6,7 @@ const nav = [
  ['/unterkunft','Das Haus',['/ausstattung']],
  ['/fotos-videos','Galerie',[]],
  ['/umgebung-aktivitaeten','Umgebung',['/wassererlebnisse']],
+ ['/online-buchen','Verfügbarkeit',[]],
  ['/kontakt-anreise','Kontakt',[]],
 ];
 export default function NavLinks() {
@@ -15,3 +16,4 @@ export default function NavLinks() {
    aria-current={path===href?'page':undefined} data-section-current={related.includes(path)?'true':undefined}>{label}</Link>)}
  </nav>;
 }
+

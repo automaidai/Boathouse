@@ -14,6 +14,6 @@ export function Footer(){return <footer className="footer"><div className="wrap 
   <div><h2>Entdecken</h2><Link href="/unterkunft">Unterkunft</Link><Link href="/ausstattung">Ausstattung</Link><Link href="/wassererlebnisse">Wassererlebnisse</Link><Link href="/fotos-videos">Fotogalerie</Link></div>
   <div><h2>Planen</h2><Link href="/online-buchen">Verfügbarkeit &amp; Anfrage</Link>{isPagePublished('preise-verfuegbarkeit')&&<Link href="/preise-verfuegbarkeit">Preise &amp; Verfügbarkeit</Link>}<Link href="/kontakt-anreise">Kontakt &amp; Anreise</Link><Link href="/faq">FAQ</Link></div>
   <div><h2>Rechtliches</h2><Link className="legal-link" href="/impressum">Impressum</Link><Link className="legal-link" href="/datenschutz">Datenschutz</Link>{isPagePublished('agb')&&<Link className="legal-link" href="/agb">Buchungsbedingungen</Link>}</div>
-</div><div className="wrap footer-end">BOATHOUSE NEU VENEDIG · BERLIN</div></footer>}
+</div><div className="wrap footer-end"><span>BOATHOUSE NEU VENEDIG · BERLIN</span><span className="icon-credit">Kanu-Icon von <a href="https://icons8.de/">Icons8</a></span></div></footer>}
 export {Dock};
 

@@ -3,14 +3,14 @@ import Picture from '../components/Picture';
 import {isPagePublished,site} from '../lib/site';
 import WaterfrontMotion from '../components/WaterfrontMotion';
 const amenities=[
- ['boat','Führerscheinfreies 15-PS-Boot','für 6 Personen'],
- ['canoe','Kanu und Paddel','für 2 Personen'],
+ ['boat','15PS Boot','Führerscheinfrei - 5 Personen'],
+ ['canoe','Kanu','mit Paddel für 2 Personen'],
  ['fire','Grillplatz','mit Gasgrill und Feuerstelle'],
  ['whirlpool','Whirlpool','für 4 Personen am Ufer'],
 ];
 const amenityPaths={
- boat:'M3 13h18l-3 6H6z M8 13V8h7l3 5 M10 8V5h3 M2 22c2-2 3 2 5 0s3 2 5 0 3 2 5 0 3 2 5 0',
- canoe:'M2 14c4 0 7 3 10 3s6-3 10-3l-4 5H6z M6 4l12 12 M4 2l4 4-2 2-4-4z M17 15l4 4-2 2-4-4z',
+ boat:'M5 13h17l-3 5H8z M11 13 9 9h4l4 4 M5 13v-3H2v6h4 M3 16v3 M2 22c2-2 3 2 5 0s3 2 5 0 3 2 5 0 3 2 5 0',
+ canoe:'M2 12C6 6 18 6 22 12c-4 6-16 6-20 0Z M8 8.5v7 M16 8.5v7',
  fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 2 5 2-2 2-5 1-9Z M12 14c2 2 3 3 2 5a2.3 2.3 0 0 1-4-1c0-1 1-3 2-4Z',
  whirlpool:'M3 12h18v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M6 21v1 M18 21v1 M7 3c-2 2 2 3 0 5 M12 2c-2 2 2 3 0 5 M17 3c-2 2 2 3 0 5',
 };

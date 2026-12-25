@@ -62,7 +62,7 @@ export default async function Page({params}){
  const {slug}=await params;const p=isPagePublished(slug)?pages[slug]:null;if(!p)notFound();
  return <div className="wrap subpage">
   <nav className="crumb" aria-label="Brotkrumennavigation"><Link href="/">Start</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav>
-  <section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section>
+  {slug!=='online-buchen'&&<><section className={'subhero '+(p.image?'with-photo':'')}><div><p className="eyebrow">{p.label}</p><h1>{p.heading}</h1><p className="lede">{p.intro}</p></div>{p.image&&<div className="subhero-media"><Picture id={p.image} priority sizes="(max-width:760px) 92vw, (max-width:1250px) 46vw, 615px"/></div>}</section></>}
   {slug==='umgebung-aktivitaeten'&&<LocalIdeas/>}
   {p.groups&&<div className="detail-grid">{p.groups.map(([title,items])=><article className="pane" key={title}><h2>{title}</h2><ul className="bullet-list">{items.map(s=><li key={s}>{s}</li>)}</ul></article>)}</div>}
   {p.photos&&<div className={p.photos.length===1?"gallery-preview gallery-single":"triptych gallery-preview"}>{p.photos.map(id=><figure key={id}><div className="card-media"><Picture id={id} sizes={p.photos.length===1?"(max-width:760px) 92vw, 640px":"(max-width:540px) 90vw, (max-width:760px) 45vw, 360px"}/></div><figcaption>{images[id][0]}</figcaption></figure>)}</div>}
@@ -81,3 +81,4 @@ export default async function Page({params}){
   {p.next&&<div className="next-action"><Link className="btn primary" href={p.next[0]}>{p.next[1]} →</Link><Link className="text-link" href="/mehr">Alle Seiten</Link></div>}
  </div>
 }
+

@@ -31,7 +31,7 @@ export default function AvailabilityCalendar({today, availability, loading, fail
 
  return <section className="pane availability" aria-labelledby="availability-title" aria-busy={loading}>
   <div className="availability-heading">
-   <div><p className="eyebrow">EURE ZEIT AM WASSER</p><h2 id="availability-title">Platz für eine Auszeit.</h2><p className="small">Wählt zuerst eure Anreise, dann eure Abreise.</p></div>
+   <div><p className="eyebrow">EURE ZEIT AM WASSER</p><h1 id="availability-title">Platz für eine Auszeit.</h1><p className="small">Wählt zuerst eure Anreise, dann eure Abreise.</p></div>
    <div className="calendar-controls" aria-label="Kalendermonate wechseln">
     <button className="icon-btn" type="button" aria-label="Vorheriger Monat" disabled={offset === 0 || disabled || !today} onClick={()=>setOffset(old=>Math.max(0,old-1))}>‹</button>
     <button className="icon-btn" type="button" aria-label="Nächster Monat" disabled={disabled || !today} onClick={()=>setOffset(old=>old+1)}>›</button>

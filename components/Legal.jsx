@@ -1,16 +1,12 @@
 import Link from 'next/link';
 import {site} from '../lib/site';
 
-function Provider() {
- const {name, street, locality} = site.provider;
- return <address>{name}<br/>{street}<br/>{locality}<br/><a href={'mailto:' + site.email}>{site.email}</a><br/><a href={site.phoneHref}>{site.phone}</a></address>;
-}
-
 export function Imprint() {
  return <div className="legal-stack">
   <section className="pane legal">
-   <h2>Anbieter</h2><Provider/>
-   <p>Vertreten durch {site.provider.representatives}, jeweils einzelvertretungsberechtigt.</p>
+   <h2>Boathouse</h2>
+   <address>Wochenendhaus<br/>{site.streetAddress}<br/>{site.postalCode} {site.locality}<br/><a href={'mailto:' + site.email}>{site.email}</a><br/><a href={site.phoneHref}>{site.phone}</a></address>
+   <p>{site.provider.representatives}</p>
   </section>
   <section className="pane legal">
    <h2>Anschrift der Unterkunft</h2><address>{site.name}<br/>{site.address}</address>

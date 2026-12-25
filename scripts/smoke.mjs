@@ -26,7 +26,7 @@ for(const path of ['/dieser-pfad-existiert-nicht',...hiddenRoutes])
 const sitemap=await (await fetch(new URL('/sitemap.xml',base))).text();
 for(const path of hiddenRoutes)assert(!sitemap.includes(path+'</loc>'),path+' in sitemap');
 const imprint=rendered.get('/impressum').split('</main>')[0];
-for(const item of ['New Venice GbR','Im Haselwinkel 3','Rotkehlchenweg 472','einzelvertretungsberechtigt'])
+for(const item of ['Boathouse','Wochenendhaus','Rotkehlchenweg 472','Dominique Pötzsch und Gregor Fietze'])
  assert(imprint.includes(item),item);
 const privacy=rendered.get('/datenschutz').split('</main>')[0];
 for(const item of ['Hosting und technische Zugriffe','Vercel','Buchungsanfrage','Eure Rechte'])

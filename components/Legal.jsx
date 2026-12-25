@@ -48,7 +48,7 @@ export function Privacy() {
   <section className="pane legal" id="rechte">
    <h2>Eure Rechte</h2>
    <p>Unter den gesetzlichen Voraussetzungen habt ihr das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO). Gegen eine auf Art. 6 Abs. 1 lit. f DSGVO gestützte Verarbeitung könnt ihr aus Gründen eurer besonderen Situation Widerspruch einlegen (Art. 21 DSGVO). Eine etwaige Einwilligung könnt ihr jederzeit mit Wirkung für die Zukunft widerrufen.</p>
-   <p>Ihr könnt euch an die oben genannte Kontaktadresse wenden oder euch bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der <a href="https://www.datenschutz-berlin.de/ueber-uns/kontakt/">Berliner Beauftragten für Datenschutz und Informationsfreiheit</a>, Alt-Moabit 59–61, 10555 Berlin.</p>
+   <p>Ihr könnt euch an die im Impressum genannte Kontaktadresse wenden oder euch bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der <a href="https://www.datenschutz-berlin.de/ueber-uns/kontakt/">Berliner Beauftragten für Datenschutz und Informationsfreiheit</a>, Alt-Moabit 59–61, 10555 Berlin.</p>
    <p>Auf dieser Website gibt es keine ausschließlich automatisierte Entscheidung mit rechtlicher oder vergleichbar erheblicher Wirkung. Buchungsanfragen werden persönlich bearbeitet.</p>
   </section>
  </div>;

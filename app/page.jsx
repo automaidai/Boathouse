@@ -14,7 +14,7 @@ const amenityPaths={
  whirlpool:'M3 13h18v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z M6 21v1 M18 21v1 M5 13v-2a3 3 0 0 1 6 0v2 M10 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M17 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z M21 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z M6 17c1-1 2 1 3 0s2 1 3 0 2 1 3 0 2 1 3 0',
 };
 function Amenities(){return <ul className="amenity-row" aria-label="Boot, Freizeit und Wellness">{amenities.map(([icon,title,detail])=><li key={icon}>
- <span className="amenity-icon" aria-hidden="true">{icon==='canoe'?<span className="amenity-canoe"/>:<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={amenityPaths[icon]}/></svg>}</span>
+ <span className="amenity-icon">{icon==='canoe'?<a className="amenity-source" href="https://icons8.de/icon/29l7mfqN5Phl/kajak" target="_blank" rel="noreferrer" aria-label="Kajak-Icon von Icons8" title="Kajak-Icon von Icons8"><span className="amenity-canoe" aria-hidden="true"/></a>:<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={amenityPaths[icon]}/></svg>}</span>
  <p><strong>{title}</strong><span>{detail}</span></p>
  </li>)}</ul>}
 const experiences=[

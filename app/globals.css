@@ -250,7 +250,13 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 /* Original Icons8 kayak, locally served; alpha mask preserves the chosen text colour. */
 .amenity-canoe{display:block;width:48px;height:48px;background:currentColor;-webkit-mask:url('/icons/canoe-icons8.png') center/contain no-repeat;mask:url('/icons/canoe-icons8.png') center/contain no-repeat}
 .footer-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.footer-end .icon-credit{letter-spacing:normal}
 @media(max-width:540px){.amenity-canoe{width:42px;height:42px}}
 
 .closing>.btn{margin-top:22px}
+
+/* Subtle warm credits retain readable attribution links and keyboard focus. */
+.credits{color:#8a8377}
+.credits h2{color:inherit}
+.credits a{text-decoration-color:#bcb4a7}
+.credits a:hover,.credits a:focus-visible{color:var(--ink);text-decoration-color:currentColor}
+.amenity-source{display:grid;place-items:center;width:48px;height:48px;color:inherit}

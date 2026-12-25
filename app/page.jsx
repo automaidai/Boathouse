@@ -12,7 +12,7 @@ const amenityPaths={
  boat:'M5 13h17l-3 5H8z M11 13 9 9h4l4 4 M5 13v-3H2v6h4 M3 16v3 M2 22c2-2 3 2 5 0s3 2 5 0 3 2 5 0 3 2 5 0',
  canoe:'M2 12C6 6 18 6 22 12c-4 6-16 6-20 0Z M8 8.5v7 M16 8.5v7',
  fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 2 5 2-2 2-5 1-9Z M12 14c2 2 3 3 2 5a2.3 2.3 0 0 1-4-1c0-1 1-3 2-4Z',
- whirlpool:'M3 12h18v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M6 21v1 M18 21v1 M7 3c-2 2 2 3 0 5 M12 2c-2 2 2 3 0 5 M17 3c-2 2 2 3 0 5',
+ whirlpool:'M3 13h18v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z M6 21v1 M18 21v1 M5 13v-2a3 3 0 0 1 6 0v2 M10 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z M17 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z M21 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z M6 17c1-1 2 1 3 0s2 1 3 0 2 1 3 0 2 1 3 0',
 };
 function Amenities(){return <ul className="amenity-row" aria-label="Boot, Freizeit und Wellness">{amenities.map(([icon,title,detail])=><li key={icon}>
  <span className="amenity-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={amenityPaths[icon]}/></svg></span>

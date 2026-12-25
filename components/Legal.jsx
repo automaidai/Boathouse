@@ -24,10 +24,6 @@ export function Imprint() {
 
 export function Privacy() {
  return <div className="legal-stack">
-  <section className="pane legal" id="verantwortlich">
-   <h2>Verantwortliche Stelle</h2>
-   <Provider/>
-  </section>
   <section className="pane legal" id="hosting">
    <h2>Hosting und technische Zugriffe</h2>
    <p>Vercel Inc. stellt diese Website bereit. Beim Aufruf verarbeitet der Hostingdienst technische Angaben wie IP-Adresse, Zeitpunkt, angeforderte Ressource und Status der Anfrage. Abhängig vom Aufruf können Angaben zum Browser, zur zuvor besuchten Seite oder zu einem Fehler hinzukommen.</p>

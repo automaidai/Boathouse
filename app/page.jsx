@@ -2,6 +2,22 @@ import Link from 'next/link';
 import Picture from '../components/Picture';
 import {isPagePublished,site} from '../lib/site';
 import WaterfrontMotion from '../components/WaterfrontMotion';
+const amenities=[
+ ['boat','Führerscheinfreies 15-PS-Boot','für 6 Personen'],
+ ['canoe','Kanu und Paddel','für 2 Personen'],
+ ['fire','Grillplatz','mit Gasgrill und Feuerstelle'],
+ ['whirlpool','Whirlpool','für 4 Personen am Ufer'],
+];
+const amenityPaths={
+ boat:'M3 13h18l-3 6H6z M8 13V8h7l3 5 M10 8V5h3 M2 22c2-2 3 2 5 0s3 2 5 0 3 2 5 0 3 2 5 0',
+ canoe:'M2 14c4 0 7 3 10 3s6-3 10-3l-4 5H6z M6 4l12 12 M4 2l4 4-2 2-4-4z M17 15l4 4-2 2-4-4z',
+ fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 2 5 2-2 2-5 1-9Z M12 14c2 2 3 3 2 5a2.3 2.3 0 0 1-4-1c0-1 1-3 2-4Z',
+ whirlpool:'M3 12h18v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M6 21v1 M18 21v1 M7 3c-2 2 2 3 0 5 M12 2c-2 2 2 3 0 5 M17 3c-2 2 2 3 0 5',
+};
+function Amenities(){return <ul className="amenity-row" aria-label="Boot, Freizeit und Wellness">{amenities.map(([icon,title,detail])=><li key={icon}>
+ <span className="amenity-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={amenityPaths[icon]}/></svg></span>
+ <p><strong>{title}</strong><span>{detail}</span></p>
+ </li>)}</ul>}
 const experiences=[
  ['/unterkunft','01','Das Haus','Naturholz, offene Wohnküche und drei Schlafzimmer.','schlafzimmer-dach'],
  ['/ausstattung','02','Drinnen & draußen','Terrasse mit Outdoorküche, Garten und Whirlpool.','wohnkueche'],
@@ -49,6 +65,7 @@ export default function Home(){
  <WaterfrontHero/>
  <div className="wrap">
   <dl className="facts">{[['104 m²','Raum zum Ankommen'],['Bis zu 8','Schlafplätze'],['3','Schlafräume'],['Direkt','am Wasser']].map(([value,label])=><div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
+  <Amenities/>
   <section className="section" aria-labelledby="erleben"><p className="eyebrow">ANKOMMEN & ABSCHALTEN</p><div className="section-head"><h2 id="erleben">Eure Auszeit, <em>euer Tempo.</em></h2><Link className="text-link" href="/fotos-videos">Alle Fotos ansehen <span aria-hidden="true">→</span></Link></div>
    <div className="triptych">{experiences.map(([href,num,title,desc,pic])=><Link href={href} className="editorial-card" key={href}><div className="card-media"><Picture id={pic} sizes="(max-width:540px) 92vw, (max-width:760px) 45vw, 360px"/></div><div className="card-content"><p className="eyebrow">{num} / BOATHOUSE</p><h3>{title}</h3><p>{desc}</p><span className="round-arrow" aria-hidden="true">→</span></div></Link>)}</div>
   </section>

@@ -260,3 +260,8 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .credits a{text-decoration-color:#bcb4a7}
 .credits a:hover,.credits a:focus-visible{color:var(--ink);text-decoration-color:currentColor}
 .amenity-source{display:grid;place-items:center;width:48px;height:48px;color:inherit}
+
+/* Four accommodation images keep the location illustration second on the page. */
+.gallery-preview.gallery-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.location-map-media img{object-fit:contain;background:var(--paper)}
+@media(max-width:540px){.gallery-preview.gallery-pair{grid-template-columns:minmax(0,1fr)}}

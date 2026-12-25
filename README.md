@@ -35,8 +35,8 @@ Datenquelle: bestehendes Google Sheet `Buchungsanfragen`, Tab `Anfragen`, ID `1F
 
 ### Einrichtung
 
-1. Im an die Tabelle gebundenen Apps-Script-Projekt `scripts/availability.gs` einfügen. `appsscript.json` aus `scripts/availability-manifest.json` übernehmen (nur `spreadsheets.currentonly`). Bestehenden Anfrage-Dienst nicht ersetzen.
-2. Als Web-App bereitstellen: ausführen als Eigentümer; Zugriff für jeden. Der öffentliche Dienst liefert ausschließlich die für den Kalender vorgesehenen Belegungsintervalle. Google-Autorisierung vom Eigentümer durchführen lassen.
+1. Im an die Tabelle gebundenen Apps-Script-Projekt `scripts/availability.gs` einfügen. `appsscript.json` aus `scripts/availability-manifest.json` übernehmen (Sheets API v4, ausschließlich `spreadsheets.readonly`). Bestehenden Anfrage-Dienst nicht ersetzen.
+2. Als Web-App bereitstellen: ausführen als Eigentümer; Zugriff für jeden. Der öffentliche Dienst liefert ausschließlich die für den Kalender vorgesehenen Belegungsintervalle. Google-Autorisierung vom Eigentümer durchführen lassen. Google erteilt dem Dienst lesenden Tabellenzugriff; der Code verwendet ausschließlich die fest hinterlegte Buchungstabelle und kann weder Tabellen ändern noch teilen.
 3. Die zurückgegebene `/macros/s/.../exec`-URL als `BOATHOUSE_AVAILABILITY_URL` in Vercel für Preview und Production hinterlegen und neu deployen. Keine `NEXT_PUBLIC_`-Variable verwenden.
 4. Zunächst mit vorhandenen `Neu`-Anfragen testen: sie blockieren nichts. Für echte Belegungen Status in `Bestätigt` ändern; eigene Sperren mit Status `Blockiert` eintragen. Anreise/Abreise müssen gültige Tabellen-Datumswerte oder `YYYY-MM-DD` sein.
 

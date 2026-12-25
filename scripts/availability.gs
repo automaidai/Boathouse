@@ -2,17 +2,18 @@
  * Read-only availability service, bound to the existing Buchungsanfragen sheet.
  * Deploy as a web app, execute as owner, with access for anyone.
  * The response contains ONLY arrival/departure dates, never guest information.
- * OAuth scope: https://www.googleapis.com/auth/spreadsheets.currentonly
+ * OAuth scope: https://www.googleapis.com/auth/spreadsheets.readonly
+ * Advanced service: Sheets API v4 (see availability-manifest.json).
  */
 function doGet() {
  try {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Anfragen');
-  if (!sheet) throw new Error('missing_sheet');
-  var header = sheet.getRange(1, 2, 1, 3).getDisplayValues()[0];
-  if (header.join('|') !== 'Status|Anreise|Abreise') throw new Error('invalid_headers');
-  var lastRow = sheet.getLastRow();
-  if (lastRow > 10000) throw new Error('too_many_rows');
-  var rows = lastRow < 2 ? [] : sheet.getRange(2, 2, lastRow - 1, 3).getValues();
+  var values = Sheets.Spreadsheets.Values.get(
+   '1FoCS9L46vp3rGuXlePwf-eUIa0mF2CYhYHhPd5sKkkA', "'Anfragen'!B:D",
+   {valueRenderOption:'UNFORMATTED_VALUE', dateTimeRenderOption:'SERIAL_NUMBER'}
+  ).values || [];
+  if (!values.length || values[0].join('|') !== 'Status|Anreise|Abreise') throw new Error('invalid_headers');
+  if (values.length > 10000) throw new Error('too_many_rows');
+  var rows = values.slice(1);
   var blocking = ['bestätigt','gebucht','belegt','blockiert','eigennutzung','reserviert'];
   var nonBlocking = ['neu','anfrage','offen','storniert','abgelehnt','abgesagt'];
   var intervals = [];
@@ -34,6 +35,7 @@ function doGet() {
 }
 
 function availabilityDate_(value) {
+ if (typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 2958465) return new Date(Date.UTC(1899,11,30) + value * 86400000).toISOString().slice(0,10);
  if (value instanceof Date && !isNaN(value.getTime())) return Utilities.formatDate(value, 'Europe/Berlin', 'yyyy-MM-dd');
  var text = String(value).trim();
  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return '';

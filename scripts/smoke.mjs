@@ -39,6 +39,9 @@ for(const field of ['firstName','lastName','phone','email']){
  const input=booking.match(new RegExp('<input[^>]*id="booking-'+field+'"[^>]*>'))?.[0];
  assert(input&&/\brequired\b/.test(input),field+' is required');
 }
-assert.match(booking,/Anfrage absenden/,'direct booking request');
+assert.match(booking,/Aufenthalt anfragen/,'direct booking request');
+assert.match(rendered.get('/online-buchen'),/availability-title/,'availability calendar rendered');
+assert.doesNotMatch(rendered.get('/online-buchen'),/script\.google\.com\/macros/,'private source URL stays on server');
 assert.match(rendered.get('/online-buchen'),/<noscript>.*mailto:/,'email fallback without JS');
 console.log('Geprüft:', routes.length,'Seiten, Metadaten, Bilder, Rechtliches, Buchungs-Fallback, Manifest, robots.txt, Sitemap und 404');
+

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import {site} from '../lib/site';
+import AvailabilityCalendar from './AvailabilityCalendar';
+import {validStay, parseAvailability} from '../lib/availability.mjs';
 
 function dayAfter(value) {
  const date = new Date(value + 'T12:00:00Z');
@@ -29,6 +31,9 @@ export default function Booking() {
  const [sending, setSending] = useState(false);
  const [sent, setSent] = useState(null);
  const [error, setError] = useState('');
+ const [availability, setAvailability] = useState(null);
+ const [loadingAvailability, setLoadingAvailability] = useState(true);
+ const [availabilityFailure, setAvailabilityFailure] = useState(false);
  const receipt = useRef(null);
  const requestId = useRef(null);
  const submitting = useRef(false);
@@ -39,6 +44,34 @@ export default function Booking() {
  const nights = nightCount(data.arrival, data.departure);
 
  useEffect(() => { setToday(berlinDate()); }, []);
+ useEffect(() => {
+  const controller = new AbortController();
+  loadAvailability(controller.signal);
+  return () => controller.abort();
+ }, []);
+
+ async function loadAvailability(signal) {
+  setLoadingAvailability(true);
+  setAvailabilityFailure(false);
+  try {
+   const response = await fetch('/api/availability', {cache:'no-store', signal:signal || AbortSignal.timeout(15000)});
+   if (!response.ok) throw new Error('availability');
+   const fresh = parseAvailability(await response.json());
+   if (signal?.aborted) return;
+   setAvailability(fresh);
+   setToday(fresh.today);
+  } catch {
+   if (!signal?.aborted) {setAvailability(null);setAvailabilityFailure(true);}
+  } finally {
+   if (!signal?.aborted) setLoadingAvailability(false);
+  }
+ }
+
+ function selectDates(arrival, departure) {
+  setData(old=>({...old, arrival, departure}));
+  requestId.current = null;
+  setError('');
+ }
  useEffect(() => { if (sent) receipt.current?.focus(); }, [sent]);
 
  function update(event) {
@@ -63,6 +96,12 @@ export default function Booking() {
   if (!departure || departure <= arrival) {
    setError('Die Abreise muss nach der Anreise liegen.'); departureInput.current?.focus(); return;
   }
+  if (!availability || availabilityFailure || loadingAvailability) {
+   setError('Bitte ladet zuerst die aktuelle Verfügbarkeit.'); return;
+  }
+  if (!validStay(arrival, departure, availability.intervals, berlinDate())) {
+   setError('In eurem Zeitraum liegen belegte Nächte. Bitte wählt einen freien Zeitraum.'); arrivalInput.current?.focus(); return;
+  }
   if (!data.firstName.trim() || !data.lastName.trim()) {
    setError('Bitte gebt Vor- und Nachnamen ein.');
    (data.firstName.trim() ? lastNameInput : firstNameInput).current?.focus();
@@ -77,6 +116,17 @@ export default function Booking() {
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({...data, guests:Number(data.guests), requestId:requestId.current})
    });
+   if (response.status === 409) {
+    setError('Dieser Zeitraum ist inzwischen belegt. Bitte wählt neue Reisedaten.');
+    setData(old=>({...old,arrival:'',departure:''}));
+    requestId.current = null;
+    await loadAvailability();
+    return;
+   }
+   if (response.status === 503) {
+    await loadAvailability();
+    throw new Error('booking_unavailable');
+   }
    if (response.status === 400) {
     setError('Bitte prüft eure Reisedaten und Kontaktdaten.');
     return;
@@ -93,7 +143,10 @@ export default function Booking() {
   }
  }
 
- return <div className="booking-layout">
+ return <>
+  {!sent && <AvailabilityCalendar today={today} availability={availability} loading={loadingAvailability} failure={availabilityFailure}
+   arrival={data.arrival} departure={data.departure} onSelect={selectDates} onRetry={()=>loadAvailability()} disabled={sending}/>}
+  <div className="booking-layout">
   <div className="pane booking-panel">
    <h2>Euer Wunschtermin</h2>
    {!sent && <p id="booking-info">Schickt uns eure Reisedaten für ein persönliches Angebot.</p>}
@@ -132,7 +185,8 @@ export default function Booking() {
      <div hidden><label htmlFor="booking-website">Website<input id="booking-website" type="text" autoComplete="off" tabIndex={-1} value={data.website} onChange={update}/></label></div>
      {error && <p role="alert" className="form-error">{error}</p>}
      <div className="booking-submit">
-      <button type="submit" className="btn primary">{sending ? 'Wird gesendet …' : 'Anfrage absenden'} <span aria-hidden="true">→</span></button>
+      <button type="submit" className="btn primary" disabled={!availability || availabilityFailure || loadingAvailability}>{sending ? 'Wird gesendet …' : 'Aufenthalt anfragen'} <span aria-hidden="true">→</span></button>
+      <p className="small">Unverbindliche Anfrage – noch keine Buchung.</p>
       <p className="small"><Link href="/datenschutz#kontakt">Datenschutz zur Buchungsanfrage</Link></p>
      </div>
     </fieldset>
@@ -147,5 +201,6 @@ export default function Booking() {
     <a className="text-link" href={mail}>{site.email}</a>
    </div>
   </aside>
- </div>;
+ </div></>;
 }
+

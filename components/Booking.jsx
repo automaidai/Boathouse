@@ -21,7 +21,7 @@ const nightCount = (arrival, departure) => (
 ) / 86400000;
 const stayLabel = (nights, guests) => `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} · ${guests} ${guests === '1' ? 'Gast' : 'Gäste'}`;
 const blank = {arrival:'', departure:'', guests:'2', firstName:'', lastName:'', phone:'', email:'', message:'', website:''};
-const subject = 'Buchungsanfrage · Boathouse Neu Venedig';
+const subject = 'Anfrage · Boathouse Neu Venedig';
 const mail = 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject);
 
 export default function Booking() {
@@ -148,7 +148,6 @@ export default function Booking() {
   <div className="booking-layout">
   <div className="pane booking-panel">
    <h2>Euer Wunschtermin</h2>
-   {!sent && <p id="booking-info">Schickt uns eure Reisedaten für ein persönliches Angebot.</p>}
    <noscript><p>Ohne JavaScript könnt ihr <a href={mail}>direkt eine E-Mail schreiben</a>. Gebt bitte Reisedaten und Gästezahl an.</p></noscript>
    {/* Inputs are deliberately unnamed: native form navigation must never include inquiry data. */}
    {sent ? <section className="draft" aria-labelledby="booking-receipt">
@@ -159,7 +158,7 @@ export default function Booking() {
     </div>
     <p>Wir melden uns bei <strong>{sent.email}</strong>.</p>
     <button className="btn secondary" type="button" onClick={()=>setSent(null)}>Weitere Anfrage stellen</button>
-   </section> : <form className="booking-form" onSubmit={send} aria-describedby="booking-info">
+   </section> : <form className="booking-form" onSubmit={send}>
     <fieldset disabled={!today || sending}>
      <legend className="sr-only">Reisedaten und Gästedaten</legend>
      <section className="booking-section" aria-labelledby="booking-stay-title">

@@ -9,7 +9,9 @@ function reply(body, status = 200) {
 }
 export async function POST(request) {
  const origin = request.headers.get('origin');
- if (!origin || new URL(origin).host !== request.headers.get('host')) return reply({error:'Bitte die Seite neu laden.'}, 403);
+ try {
+  if (!origin || new URL(origin).host !== request.headers.get('host')) return reply({error:'Bitte die Seite neu laden.'}, 403);
+ } catch { return reply({error:'Ungültige Anfrage.'}, 403); }
  if (Number(request.headers.get('content-length')) > 1024) return reply({error:'Ungültige Eingabe.'}, 400);
  const ip = request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for') || 'unknown';
  const now = Date.now();

@@ -288,7 +288,7 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 body:has(.access-screen){padding:0;overflow:hidden}
 body:has(.access-screen)>:is(.skip,.top,.footer,.dock){display:none}
 .access-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:28px 18px;background:var(--paper);isolation:isolate}
-.access-background{position:absolute;inset:-25px;z-index:-2;background:linear-gradient(90deg,#22271f7a,#22271f08),url('/video/seeabend-wide.webp') center/cover no-repeat;filter:blur(12px);transform:scale(1.035);pointer-events:none;color:#fffaf0}
+.access-background{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#22271f7a,#22271f08),url('/video/seeabend-wide.webp') center/cover no-repeat;filter:blur(12px);clip-path:inset(0);pointer-events:none;color:#fffaf0}
 .access-screen::before{content:'';position:fixed;inset:0;z-index:-1;background:#ede8df5c}
 .access-background-nav{display:flex;align-items:center;justify-content:space-between;padding:50px 7vw;font-size:15px}
 .access-background-nav img{width:180px}

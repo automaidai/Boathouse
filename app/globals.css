@@ -283,3 +283,37 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .map-dialog-canvas{position:relative;min-width:100%;min-height:100%}
 .map-dialog-canvas img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;user-select:none}
 @media(max-width:540px){.map-zoom-badge{right:10px;bottom:10px;width:44px;height:44px}.location-map-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);border-radius:14px}.map-dialog-toolbar{padding-inline:10px}}
+
+/* Private welcome screen. The blurred backdrop is a visual preview only. */
+body:has(.access-screen){padding:0;overflow:hidden}
+body:has(.access-screen)>:is(.skip,.top,.footer,.dock){display:none}
+.access-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:28px 18px;background:var(--paper);isolation:isolate}
+.access-background{position:absolute;inset:-25px;z-index:-2;background:linear-gradient(90deg,#22271f7a,#22271f08),url('/video/seeabend-wide.webp') center/cover no-repeat;filter:blur(12px);transform:scale(1.035);pointer-events:none;color:#fffaf0}
+.access-screen::before{content:'';position:fixed;inset:0;z-index:-1;background:#ede8df5c}
+.access-background-nav{display:flex;align-items:center;justify-content:space-between;padding:50px 7vw;font-size:15px}
+.access-background-nav img{width:180px}
+.access-background-copy{padding:9vh 9vw}
+.access-background-copy p{font-size:.75rem;letter-spacing:.2em}
+.access-background-copy div{font:clamp(4rem,8vw,8rem)/1.02 var(--serif);letter-spacing:-.05em;margin:22px 0}
+.access-background-copy em{color:#e6decf}
+.access-background-copy>span{display:block;max-width:28ch}
+.access-card{width:min(100%,480px);padding:44px 32px 32px;text-align:center;border:1px solid #fffcf6b3;border-radius:30px;background:#f6f2e9ed;box-shadow:0 24px 90px #292a2630;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.access-logo{display:block;width:230px;max-width:80%;height:auto;margin:0 auto 30px;filter:brightness(0);opacity:.8}
+.access-lock{display:block;margin:0 auto 16px;color:#696350}
+.access-card h1{font-size:clamp(1.85rem,5vw,2.4rem);line-height:1.13;letter-spacing:-.045em}
+.access-instruction{margin:12px 0 26px;color:var(--muted);font-size:.9rem}
+.access-code{position:relative;margin:auto;max-width:366px;border-radius:12px}
+.access-digits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.access-digits span{display:grid;place-items:center;height:60px;border:1px solid #c8c0b3;border-radius:12px;background:#fffcf6b8;color:#302e27;font-size:15px;transition:border-color .15s,background .15s}
+.access-code:focus-within .access-digits span{border-color:#928e85}
+.access-code:focus-within{outline:2px solid #69635055;outline-offset:6px}
+.access-digits span.filled{background:#e8e1d5;border-color:#928e85}
+.access-code.has-error .access-digits span{border-color:#a96b5c}
+.access-code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:16px}
+.access-code.is-pending{opacity:.65}
+.access-status{min-height:44px;margin:17px 0 4px;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.access-error{color:#8e4533}
+.access-submit{width:100%;max-width:366px;justify-content:center}
+.access-submit:disabled{opacity:.5;cursor:default}
+@media(max-width:540px){.access-card{border-radius:25px;padding:34px 20px 24px}.access-logo{width:208px;margin-bottom:25px}.access-digits{gap:7px}.access-digits span{height:54px;border-radius:10px}.access-background-nav span{display:none}.access-background-copy{padding-top:17vh}}
+@media(max-height:600px){.access-screen{place-items:start center}.access-card{padding-top:24px}.access-logo{margin-bottom:18px}.access-lock{display:none}.access-instruction{margin-bottom:18px}}

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import {site} from '../lib/site';
 import AvailabilityCalendar from './AvailabilityCalendar';
@@ -186,8 +185,7 @@ export default function Booking() {
      {error && <p role="alert" className="form-error">{error}</p>}
      <div className="booking-submit">
       <button type="submit" className="btn primary" disabled={!availability || availabilityFailure || loadingAvailability}>{sending ? 'Wird gesendet …' : 'Aufenthalt anfragen'} <span aria-hidden="true">→</span></button>
-      <p className="small">Unverbindliche Anfrage – noch keine Buchung.</p>
-      <p className="small"><Link href="/datenschutz#kontakt">Datenschutz zur Buchungsanfrage</Link></p>
+      <p className="small">Unverbindliche Anfrage. Wir freuen uns auf euch.</p>
      </div>
     </fieldset>
    </form>}
@@ -196,7 +194,6 @@ export default function Booking() {
    <div className="booking-next-steps">
     <h2>So geht es weiter</h2>
     <p>Eure Anfrage ist unverbindlich. Wir prüfen euren Wunschtermin und melden uns.</p>
-    <p>Erst mit unserer Bestätigung wird daraus eine Buchung.</p>
    </div>
   </aside>
  </div></>;

@@ -193,9 +193,11 @@ export default function Booking() {
    </form>}
   </div>
   <aside className="pane booking-side">
+   <div className="booking-next-steps">
    <h2>So geht es weiter</h2>
    <p>Wir prüfen euren Wunschtermin und schicken euch per E-Mail ein Angebot mit Preis und Verfügbarkeit.</p>
    <p className="small">Eure Anfrage ist unverbindlich. Erst mit unserer Bestätigung wird daraus eine Buchung.</p>
+   </div>
    <div className="booking-side-contact">
     <h3>Lieber direkt schreiben?</h3>
     <a className="text-link" href={mail}>{site.email}</a>

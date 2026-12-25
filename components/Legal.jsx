@@ -36,7 +36,7 @@ export function Privacy() {
   </section>
   <section className="pane legal" id="besuch">
    <h2>Cookies und Analyse</h2>
-   <p>Die Website enthält kein Analyse- oder Werbetracking und keine eingebetteten Karten, Messenger oder Social-Media-Widgets. Die Buchungsanfrage wird nicht im lokalen Browser-Speicher abgelegt.</p>
+   <p>Wir setzen keine eigenen Analyse- oder Werbetracking-Dienste ein. Auf der Kontakt- und Anreiseseite ist Google Maps eingebettet; Hinweise dazu findet ihr im Abschnitt „Google Maps und WhatsApp“. Messenger und Social-Media-Widgets sind nicht eingebettet. Die Buchungsanfrage wird nicht im lokalen Browser-Speicher abgelegt.</p>
   </section>
   <section className="pane legal" id="kontakt">
    <h2>Buchungsanfrage, E-Mail und Telefon</h2>
@@ -46,7 +46,7 @@ export function Privacy() {
   </section>
   <section className="pane legal" id="externe-dienste">
    <h2>Google Maps und WhatsApp</h2>
-   <p>Google Maps ist nur verlinkt. Erst wenn ihr den Link öffnet, verbindet sich euer Gerät mit Google. Der Link enthält die Anschrift der Unterkunft, nicht eure Buchungsdaten. Dort gelten die <a href="https://policies.google.com/privacy?hl=de">Datenschutzhinweise von Google</a>.</p>
+   <p>Auf der Kontakt- und Anreiseseite ist ein Kartenausschnitt von Google Maps eingebettet. Beim Laden der Karte stellt euer Browser eine Verbindung zu Google her. Dabei erhält Google technische Daten, zum Beispiel eure IP-Adresse und Browserinformationen. Die Karte und der Routenlink enthalten die Anschrift der Unterkunft, nicht eure Buchungsdaten. Für die Verarbeitung durch Google gelten die <a href="https://policies.google.com/privacy?hl=de">Datenschutzhinweise von Google</a>.</p>
    <p>WhatsApp öffnet sich erst nach dem Anklicken des Links. Informationen über die Verarbeitung durch den Anbieter, einschließlich möglicher Drittlandübermittlungen, findet ihr in den <a href="https://www.whatsapp.com/legal/privacy-policy-eea">Datenschutzhinweisen für WhatsApp im EWR</a>. Schreibt ihr uns über WhatsApp, verarbeiten wir eure Telefonnummer, gegebenenfalls den Anzeigenamen und die Nachricht zur Bearbeitung eurer Anfrage. Zwecke, Rechtsgrundlagen und Löschkriterien entsprechen denen bei der Kontaktaufnahme per E-Mail. Ihr könnt stattdessen E-Mail oder Telefon verwenden.</p>
   </section>
   <section className="pane legal" id="rechte">

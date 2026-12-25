@@ -37,6 +37,7 @@ function Contact(){return <>
   <section className="pane contact-card" aria-labelledby="arrival-title">
    <h2 id="arrival-title">Anreise</h2>
    <address><strong>{site.name}</strong><br/>{site.streetAddress}<br/>{site.postalCode} {site.locality}</address>
+   <iframe className="contact-map" title="Google Maps: Boathouse Neu Venedig am Rotkehlchenweg 472 in Berlin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2426.4090311676996!2d13.7062394!3d52.4294306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a8375cfef9bf75%3A0x57b2d10ee2d530be!2sRotkehlchenweg%20472%2C%2012589%20Berlin-Bezirk%20Treptow-K%C3%B6penick!5e1!3m2!1sde!2sde!4v1798197990146!5m2!1sde!2sde" width="600" height="200" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>
    <div className="contact-route-actions">
     <a className="btn secondary" href={maps} target="_blank" rel="noreferrer">Google Maps <span aria-hidden="true">↗</span></a>
     <a className="text-link" href="https://www.bvg.de/de/verbindungen/verbindungssuche" target="_blank" rel="noreferrer">Bus &amp; Bahn <span aria-hidden="true">↗</span></a>

@@ -231,3 +231,7 @@ body:has(.waterfront-hero) .top-cta:hover{background:#3d3a30}
 .contact-request p{margin-top:5px;font-size:.85rem;color:var(--muted)}
 .contact-request .btn{min-height:44px;flex-shrink:0}
 @media(max-width:640px){.contact-page{padding-bottom:30px}.contact-heading{padding:16px 0 20px}.contact-heading p{font-size:.88rem}.contact-grid{grid-template-columns:minmax(0,1fr);gap:12px}.contact-grid .contact-card{padding:19px 20px}.contact-grid h2{font-size:1.5rem;margin-bottom:10px}.contact-request{align-items:flex-start;flex-direction:column;gap:12px;margin-top:18px;padding-top:17px}.contact-direct strong{font-size:.9rem}}
+
+/* Keep the arrival map compact while retaining Google's controls and attribution. */
+.contact-map{display:block;width:100%;height:200px;min-width:0;border:0;border-radius:12px;background:var(--taupe);margin:0 0 14px}
+.contact-grid:has(.contact-map){align-items:start}
